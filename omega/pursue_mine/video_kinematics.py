@@ -71,7 +71,10 @@ def masks(p, fps, H, win, max_frames=900):
         elif fill >= 0.85:
             redact[lab == k] = 1
     gx = cv2.Sobel(mean, cv2.CV_32F, 1, 0); gy = cv2.Sobel(mean, cv2.CV_32F, 0, 1)
-    overlay = ((sd < 1.2) & (np.hypot(gx, gy) > 40) & (black == 0)).astype(np.uint8)
+    # symbology: far steadier than the scene around it (analogue video makes static text flicker, so an
+    # absolute threshold alone misses it) and edge-like
+    sd_ref = float(np.median(sd[black == 0])) if (black == 0).any() else 0.0
+    overlay = ((sd < max(1.2, 0.3 * sd_ref)) & (np.hypot(gx, gy) > 40) & (black == 0)).astype(np.uint8)
     overlay = cv2.dilate(overlay, np.ones((5, 5), np.uint8))
     sat = None
     return redact, letter, overlay, {'frames_used': len(acc), 'mean_brightness': float(mean.mean()),
@@ -125,11 +128,17 @@ def bg_flow(prev, cur, feat_mask):
     pts = cv2.goodFeaturesToTrack(prev, 300, 0.01, 8, mask=feat_mask)
     if pts is None or len(pts) < 12:
         return None, 0
-    nxt, ok, _ = cv2.calcOpticalFlowPyrLK(prev, cur, pts, None, winSize=(21, 21), maxLevel=3)
+    nxt, ok, _ = cv2.calcOpticalFlowPyrLK(prev, cur, pts, None, winSize=(31, 31), maxLevel=4)
     ok = ok.ravel() == 1
     if ok.sum() < 12:
         return None, int(ok.sum())
     d = (nxt[ok] - pts[ok]).reshape(-1, 2)
+    # Symbology that the static-overlay mask misses (analogue HUD text, changing numerals) gives a cluster of
+    # zero-motion features. If at least a quarter of the tracked features move by >=1 px, the background is
+    # the moving cluster; otherwise the scene is taken as still.
+    mov = np.hypot(d[:, 0], d[:, 1]) >= 1.0
+    if mov.sum() >= max(10, 0.15 * len(d)):
+        return np.median(d[mov], 0), int(ok.sum())
     return np.median(d, 0), int(ok.sum())
 
 class Tracker:
@@ -200,16 +209,34 @@ def analyse(p, fps=10.0, out=None):
     valid_c = cv2.erode(((redact == 0) & (letter == 0)).astype(np.uint8), np.ones((5, 5), np.uint8))
     valid_c[cv2.erode(overlay, np.ones((5, 5), np.uint8)) > 0] = 0
     bg = {}; nfeat = []; diffs = []; sats = []; tracks = []; nfr = 0; i0 = 0; cen = {}
+    # background flow is measured between CONSECUTIVE native frames (up to 30 fps): a fast-streaming
+    # background (GoFast's ocean moves ~14 px per frame) aliases if you only compare frames 0.1 s apart.
+    # Detection/tracking runs on every `step`-th frame (~10 fps) and gets the summed displacement.
+    nat = min(max(pr['fps'], fps), 30.0)
+    step = max(1, int(round(nat / fps)))
+    fps_eff = nat / step
     for (ws, wl) in wins:
-        trk = Tracker(gate=max(12.0, 120.0 / fps)); prev = None; i = -1
-        for i, f in enumerate(frames(p, fps, H, start=ws, length=wl)):
-            k = i0 + i
-            if prev is not None:
-                d, nf = bg_flow(prev, f, feat_mask)
+        trk = Tracker(gate=max(12.0, 120.0 / fps_eff)); prev = None; i = -1; acc = []
+        j = -1; prevd = None
+        for j, f in enumerate(frames(p, nat, H, start=ws, length=wl)):
+            if prevd is not None:
+                d, nf = bg_flow(prevd, f, feat_mask)
                 nfeat.append(nf)
                 if d is not None:
-                    bg[k] = (float(d[0]), float(d[1]))
+                    acc.append(d)
+            prevd = f
+            if j % step:
+                continue
+            i = j // step
+            k = i0 + i
+            if prev is not None:
+                if len(acc) >= max(1, step - 1):
+                    # per-step displacement = median per-frame displacement x frames in the step (one failed
+                    # pair out of three does not drag the step to zero)
+                    dm = np.median(np.array(acc), 0) * step
+                    bg[k] = (float(dm[0]), float(dm[1]))
                 diffs.append(float(np.abs(f.astype(np.int16) - prev).mean()))
+            acc = []
             c, _ = detect(f, valid)
             trk.step(k, c)
             cb = central(f, valid_c, H)
@@ -217,16 +244,16 @@ def analyse(p, fps=10.0, out=None):
                 cen[k] = cb
             prev = f
         for tr in trk.finish():
-            m = track_metrics(tr, fps, bg)
+            m = track_metrics(tr, fps_eff, bg)
             if m:
-                m['window_start_s'] = ws; m['t0'] = round(ws + (tr['t'][0] - i0) / fps, 2)
+                m['window_start_s'] = ws; m['t0'] = round(ws + (tr['t'][0] - i0) / fps_eff, 2)
                 tracks.append(m)
         nfr += i + 1; i0 += i + 1 + 10
     # a "symbol" track: static in the image, same size, and the scene behind it moves -> keep but flag
     for m in tracks:
         m['static_in_image'] = m['pos_span_px'] < 3
     tracks.sort(key=lambda m: -(m['dur_s'] * m['mean_snr']))
-    bgv = np.array(list(bg.values())) * fps if bg else np.zeros((0, 2))
+    bgv = np.array(list(bg.values())) * fps_eff if bg else np.zeros((0, 2))
     # central target series: split into runs of consecutive frames, score each run like a track
     ct = None
     if cen:
@@ -246,7 +273,7 @@ def analyse(p, fps=10.0, out=None):
             ms_.append(seg)
         trs = [{'t': s, 'x': [np.array(cen[k][:2]) for k in s], 'a': [cen[k][2] for k in s],
                 'snr': [cen[k][4] for k in s]} for s in ms_]
-        mets = [m for m in (track_metrics(tr, fps, bg) for tr in trs) if m]
+        mets = [m for m in (track_metrics(tr, fps_eff, bg) for tr in trs) if m]
         if mets:
             tot = sum(m['dur_s'] for m in mets)
             best = max(mets, key=lambda m: m['dur_s'])
@@ -260,7 +287,7 @@ def analyse(p, fps=10.0, out=None):
     for q in (0.2, 0.5, 0.8):
         for f in frames(p, 1, H, color=True, start=round(pr['dur'] * q, 2), length=1.0):
             sats.append(float(cv2.cvtColor(f, cv2.COLOR_BGR2HSV)[..., 1].mean())); break
-    res = {'video': name, **pr, 'frames_sampled': nfr, 'fps_sampled': fps, 'windows': wins,
+    res = {'video': name, **pr, 'frames_sampled': nfr, 'fps_sampled': fps_eff, 'bg_fps': nat, 'windows': wins,
            'redaction_area_frac': float(redact.mean()), 'n_redaction_boxes': int(cv2.connectedComponents(redact)[0] - 1),
            'letterbox_frac': float(letter.mean()), 'overlay_frac': float(overlay.mean()), **ms,
            'mean_saturation': float(np.mean(sats)) if sats else None,
@@ -281,7 +308,7 @@ def main():
     resf = os.path.join(out, 'video_kinematics.jsonl')
     if os.path.exists(resf):
         done = {json.loads(l)['video'] for l in open(resf)}
-    vids = sorted(glob.glob(os.path.join(src, '*.mp4')), key=os.path.getsize)
+    vids = sorted(glob.glob(os.path.join(src, '*.mp4')), key=os.path.getsize, reverse=os.environ.get('REVERSE') == '1')
     vids = [v for v in vids if os.path.basename(v) not in done]
     from multiprocessing import Pool
     with Pool(nproc) as pool, open(resf, 'a') as fo:

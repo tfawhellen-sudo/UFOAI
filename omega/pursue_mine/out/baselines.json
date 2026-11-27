@@ -1698,38 +1698,12 @@
    "source": "AARO GoFast Case Resolution Methodology, 2025-02-06 (curiositiescat-aaro-v1)"
   },
   "pipeline": {
-   "bg_speed_med_px_s": 0.07208998703612932,
-   "bg_speed_p95_px_s": 0.654966259414639,
+   "bg_speed_med_px_s": 66.89499498980588,
+   "bg_speed_p95_px_s": 397.8444433341046,
    "bg_flow_coverage": 1.0,
    "redaction_area_frac": 0.0
   },
-  "central_target": {
-   "present_frac": 1.0,
-   "n_segments": 5,
-   "seg_dur_total_s": 14.0,
-   "longest": {
-    "t0": 16.6,
-    "dur_s": 4.5,
-    "n": 46,
-    "mean_snr": 25.34570095230275,
-    "mean_area_px": 336.1521739130435,
-    "area_cv": 0.1118721397846655,
-    "pos_span_px": 29.533638947408498,
-    "img_speed_med": 1.757457980232668,
-    "img_speed_p95": 62.810449418129615,
-    "rel_speed_med": 1.7717175153265,
-    "bg_speed_med": 0.05134789658040227,
-    "acc_p95": 117.3525450698226,
-    "acc_max": 198.0420682751838,
-    "mean_xy": [
-     291.0,
-     177.4
-    ]
-   },
-   "img_speed_med_w": 3.617560379225859,
-   "rel_speed_med_w": 3.380194285639936,
-   "acc_p95_max": 175.8087036481939
-  },
+  "central_target": null,
   "camera_rate_deg_s": 0.655,
   "predicted_ocean_image_rate": [
    {
@@ -1746,7 +1720,11 @@
    }
   ],
   "note": "ATFLIR NAR field of view taken as 0.7 deg (public spec, Z1.0); the sensor image occupies ~425 of the 640 px video width. Measured px/s / 425 * 0.7 = deg/s.",
-  "measured_ocean_rate_deg_s": 0.0
+  "measured_ocean_px_s_t14_26": 362.1,
+  "measured_ocean_rate_deg_s": 0.596,
+  "measured_ocean_fov_per_s": 0.85,
+  "pairs_used": 193,
+  "pairs_total": 359
  },
  "classes_m_s": {
   "balloon drifting with wind": [

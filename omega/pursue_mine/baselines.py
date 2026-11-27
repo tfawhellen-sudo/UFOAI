@@ -31,6 +31,9 @@ def gauss(H, x, y, amp, sig=1.5):
     return amp * np.exp(-((xx - x) ** 2 + (yy - y) ** 2) / (2 * sig ** 2))
 
 trials = []
+_prev = f'{S}/baselines.json'
+if os.path.exists(_prev) and json.load(open(_prev)).get('injection_trials'):
+    trials = json.load(open(_prev))['injection_trials']; pick = []
 for r in pick:
     p = f'{S}/vid/mp4/{r["video"]}'
     H = int(round(r['h'] * vk.W / r['w'] / 2) * 2)
@@ -139,8 +142,18 @@ OUT['gofast']['camera_rate_deg_s'] = round(math.degrees(np.linalg.norm(w_cam)), 
 OUT['gofast']['predicted_ocean_image_rate'] = pred
 OUT['gofast']['note'] = ('ATFLIR NAR field of view taken as 0.7 deg (public spec, Z1.0); the sensor image occupies '
                          '~425 of the 640 px video width. Measured px/s / 425 * 0.7 = deg/s.')
-m = res['bg_speed_med_px_s']
-OUT['gofast']['measured_ocean_rate_deg_s'] = round(m / 425 * 0.7, 3) if m else None
+# ocean rate over the locked stretch the HUD values come from (t = 14-26 s), native 29.97 fps pairs,
+# frame area outside the 425-px sensor picture masked
+fm = np.full((480, 640), 255, np.uint8); fm[:, :110] = 0; fm[:, 530:] = 0
+fr = list(vk.frames(gf, 29.97, 480, start=14, length=12))
+per = [vk.bg_flow(a, b, fm)[0] for a, b in zip(fr, fr[1:])]
+mag = np.array([np.hypot(*d) for d in per if d is not None])
+mag = mag[mag > 0.5]   # drop the pairs where the moving cluster was not found
+pxs = float(np.median(mag)) * 29.97
+OUT['gofast']['measured_ocean_px_s_t14_26'] = round(pxs, 1)
+OUT['gofast']['measured_ocean_rate_deg_s'] = round(pxs / 425 * 0.7, 3)
+OUT['gofast']['measured_ocean_fov_per_s'] = round(pxs / 425, 2)
+OUT['gofast']['pairs_used'] = int(len(mag)); OUT['gofast']['pairs_total'] = len(per)
 
 # ---------- C. range degeneracy table: what speed does a given angular rate imply at each range?
 classes = {'balloon drifting with wind': (2, 35), 'bird': (8, 25), 'small drone': (5, 40),
