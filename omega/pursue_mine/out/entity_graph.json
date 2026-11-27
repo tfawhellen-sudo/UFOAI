@@ -1,0 +1,1717 @@
+{
+ "n_docs_used": 277,
+ "n_entities_raw": 42675,
+ "n_entities_kept": 2835,
+ "n_nodes": 2662,
+ "n_edges": 200380,
+ "n_communities": 9,
+ "modularity": 0.1949934288474342,
+ "communities": [
+  {
+   "id": 0,
+   "size": 749,
+   "top_entities": [
+    "Air Force [ORG]",
+    "California [PLACE]",
+    "Ohio [PLACE]",
+    "Air [ORG]",
+    "Navy [ORG]",
+    "Army [ORG]",
+    "Attn [ORG]",
+    "Calif [PLACE]",
+    "Intelligence [ORG]",
+    "San Francisco [PLACE]",
+    "Alaska [PLACE]",
+    "Dayton [PLACE]",
+    "Headquarters [PERSON]",
+    "Subj [PERSON]",
+    "Copy [ORG]"
+   ],
+   "top_docs": [
+    "DOW-UAP-D104_Final-Personnel-Record-for-Newhouse-Delbert-C-US-Navy-1957",
+    "DOW-UAP-D180_Final-Personnel-Record-for-McCoy-Howard-M-US-Air-Force-1954",
+    "DOW-UAP-D100_Air-Materiel-Command-Report-on-UFOs_1947-1948",
+    "DOW-UAP-D105_US-Air-Force-Flying-Discs-File-September-December-1952",
+    "DOW-UAP-D088_US-AirForce_Analysis-of-Flying-Objects-in-the-US_101-172",
+    "65_HS1-834228961_62-HQ-83894_Serial_130",
+    "342_HS1-416511228_box186_319.1-Flying-Discs-1949",
+    "65_HS1-834228961_62-HQ-83894_Section_4"
+   ],
+   "dominant_topics": [
+    [
+     0,
+     12
+    ],
+    [
+     11,
+     6
+    ],
+    [
+     13,
+     3
+    ]
+   ]
+  },
+  {
+   "id": 1,
+   "size": 739,
+   "top_entities": [
+    "Washington [PLACE]",
+    "New York [PLACE]",
+    "American [NORP]",
+    "Russian [NORP]",
+    "Earth [PLACE]",
+    "Colorado [PLACE]",
+    "Mars [PLACE]",
+    "Japan [PLACE]",
+    "State [ORG]",
+    "New Mexico [PLACE]",
+    "Pentagon [ORG]",
+    "Russia [PLACE]",
+    "Arizona [PLACE]",
+    "Cia [ORG]",
+    "Canada [PLACE]"
+   ],
+   "top_docs": [
+    "CIA-UAP-003-THE_CENTRAL_INTELLIGENCE_AGENCY_AND_OVERHEAD_RECONNAISSANCE-THE_U-2_AND_OXCART_PROGRAMS_1954-1974",
+    "DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009",
+    "255_413270_UFO's_and_Defense_What_Should_we_Prepare_For",
+    "65_HS1-834228961_62-HQ-83894_Section_10",
+    "USG-UAP-D001_Congress-WhiteHouse-UFO-Correspondence_1998",
+    "65_HS1-834228961_62-HQ-83894_SUB_A",
+    "65_HS1-834228961_62-HQ-83894_Section_8",
+    "65_HS1-834228961_62-HQ-83894_Section_6"
+   ],
+   "dominant_topics": [
+    [
+     0,
+     10
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "id": 2,
+   "size": 482,
+   "top_entities": [
+    "Texas [PLACE]",
+    "Los Angeles [PLACE]",
+    "Chicago [PLACE]",
+    "Ill [PLACE]",
+    "Oregon [PLACE]",
+    "Osi [ORG]",
+    "Illinois [PLACE]",
+    "Utah [PLACE]",
+    "Virginia [PLACE]",
+    "Seattle [PLACE]",
+    "East [PLACE]",
+    "Ill [PERSON]",
+    "Nnd [ORG]",
+    "Michigan [PLACE]",
+    "Phoenix [PLACE]"
+   ],
+   "top_docs": [
+    "65_HS1-834228961_62-HQ-83894_SUB_A",
+    "65_HS1-834228961_62-HQ-83894_Section_2",
+    "65_HS1-834228961_62-HQ-83894_Section_6",
+    "DOW-UAP-D105_US-Air-Force-Flying-Discs-File-September-December-1952",
+    "65_HS1-834228961_62-HQ-83894_Section_4",
+    "65_HS1-834228961_62-HQ-83894_Section_9",
+    "65_HS1-834228961_62-HQ-83894_Section_3",
+    "65_HS1-834228961_62-HQ-83894_Section_7"
+   ],
+   "dominant_topics": [
+    [
+     0,
+     14
+    ],
+    [
+     11,
+     7
+    ],
+    [
+     7,
+     3
+    ]
+   ]
+  },
+  {
+   "id": 3,
+   "size": 451,
+   "top_entities": [
+    "United States [PLACE]",
+    "Florida [PLACE]",
+    "Houston [PLACE]",
+    "Nasa [ORG]",
+    "sec [ORG]",
+    "Mexico [PLACE]",
+    "Denver [PLACE]",
+    "Australia [PLACE]",
+    "John [PERSON]",
+    "Dallas [PLACE]",
+    "Venus [PLACE]",
+    "earth [PLACE]",
+    "Pacific [PLACE]",
+    "don [PERSON]",
+    "tim [PERSON]"
+   ],
+   "top_docs": [
+    "NASA-UAP-D020_Gemini-5-Technical-Debriefing_Part2_1965",
+    "NASA-UAP-D018_Gemini-4_Experiment-Debriefing_1967",
+    "NASA-UAP-D015_Astronaut-Scientific-Debriefings_1962-1963",
+    "NASA-UAP-D021_Gemini-7-Technical-Debriefing_1965",
+    "NASA-UAP-D016_Preliminary-Gemini-4-Crew-Debriefing_Part1_1965",
+    "NASA-UAP-D017_Preliminary-Gemini-4-Crew-Debriefing_Part2_1965",
+    "NASA-UAP-D019_Gemini-5-Technical-Debriefing_Part1_1965",
+    "USG-UAP-D001_Congress-WhiteHouse-UFO-Correspondence_1998"
+   ],
+   "dominant_topics": [
+    [
+     2,
+     8
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     7,
+     3
+    ]
+   ]
+  },
+  {
+   "id": 4,
+   "size": 163,
+   "top_entities": [
+    "Sac [ORG]",
+    "America [PLACE]",
+    "South [PLACE]",
+    "Hollywood [PLACE]",
+    "North [PLACE]",
+    "Project Blue Book [ORG]",
+    "Sacramento [PLACE]",
+    "Flying Saucer [ORG]",
+    "Nicap [ORG]",
+    "Kennedy [PERSON]",
+    "Mich [PLACE]",
+    "Bob [PERSON]",
+    "Air Poree [ORG]",
+    "Oklahoma [PLACE]",
+    "Ille [PLACE]"
+   ],
+   "top_docs": [
+    "65_HS1-834228961_62-HQ-83894_Section_10",
+    "65_HS1-834228961_62-HQ-83894_Serial_449",
+    "FBI-UAP-D012_Newark-Field-Office_1952-1967",
+    "65_HS1-834228961_62-HQ-83894_Section_9",
+    "DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009",
+    "DOW-UAP-D092_DAF-Committee-to-Review-Project-Bluebook_1966-1967",
+    "65_HS1-834228961_62-HQ-83894_Section_7",
+    "CIA-UAP-003-THE_CENTRAL_INTELLIGENCE_AGENCY_AND_OVERHEAD_RECONNAISSANCE-THE_U-2_AND_OXCART_PROGRAMS_1954-1974"
+   ],
+   "dominant_topics": [
+    [
+     0,
+     11
+    ],
+    [
+     11,
+     8
+    ],
+    [
+     7,
+     4
+    ]
+   ]
+  },
+  {
+   "id": 5,
+   "size": 55,
+   "top_entities": [
+    "LaPaz [PERSON]",
+    "Mil [PERSON]",
+    "University of New Mexico [ORG]",
+    "Phenomena [PLACE]",
+    "Paz [PERSON]",
+    "Scientific Advisory Board [ORG]",
+    "Holloman AFB [PERSON]",
+    "Cop [ORG]",
+    "Urals [ORG]",
+    "Vaughn [ORG]",
+    "cme [ORG]",
+    "meter [PERSON]",
+    "Lubbock [PLACE]",
+    "Lincoln LaPaz [PERSON]",
+    "University of California [ORG]"
+   ],
+   "top_docs": [
+    "DOW-UAP-D017_General_Correspondence_Of_Sandia",
+    "65_HS1-834228961_62-HQ-83894_Section_6",
+    "DOE-UAP-D004_Los-Alamos-Conference-on-Aerial-Phenomena_1949",
+    "DOW-UAP-D154_Transcript-of-a-Presentation-by-Captain-Edward-J-Ruppelt-1952",
+    "DOW-UAP-D092_DAF-Committee-to-Review-Project-Bluebook_1966-1967",
+    "65_HS1-834228961_62-HQ-83894_Section_8",
+    "DOW-UAP-D088_US-AirForce_Analysis-of-Flying-Objects-in-the-US_101-172",
+    "65_HS1-834228961_62-HQ-83894_Section_4"
+   ],
+   "dominant_topics": [
+    [
+     0,
+     10
+    ],
+    [
+     11,
+     5
+    ],
+    [
+     13,
+     5
+    ]
+   ]
+  },
+  {
+   "id": 6,
+   "size": 18,
+   "top_entities": [
+    "Tremonton [PLACE]",
+    "Tab C [PERSON]",
+    "Panel [PLACE]",
+    "Robertson [PERSON]",
+    "Panel [ORG]",
+    "Federal Civil Defense Administration [ORG]",
+    "Jam Handy Co [ORG]",
+    "Lick Observatory [PERSON]",
+    "Charles Fort [PERSON]",
+    "Don Marquis [PERSON]",
+    "Charts Showing Frequency [PERSON]",
+    "Brookhaven National [ORG]",
+    "Lloyd V. Berkner [PERSON]",
+    "Radar Problem [PERSON]",
+    "Cantril [PERSON]"
+   ],
+   "top_docs": [
+    "CIA-UAP-002_Scientific-Advisory-Panel-on-Unidentified-Flying-Objects_Report_1952-1953",
+    "DOW-UAP-D092_DAF-Committee-to-Review-Project-Bluebook_1966-1967",
+    "DOW-UAP-D180_Final-Personnel-Record-for-McCoy-Howard-M-US-Air-Force-1954",
+    "DOW-UAP-D095_Joint-US-Canadian-Aviation-Projects-and-UFO-Sighting-Reports_1954-1955",
+    "DOW-UAP-D131_AAWSAP-DIRD-The-Role-of-Superconductors-in-Gravity-Research-March-23-2010",
+    "DOW-UAP-D102_Project-Blue-Book-File-on-Tremonton-Film-Utah-1952",
+    "DOW-UAP-D103_Project-Blue-Book-Photo-File-Relating-to-Tremonton-Film-Utah-1952",
+    "DOW-UAP-D105_US-Air-Force-Flying-Discs-File-September-December-1952"
+   ],
+   "dominant_topics": [
+    [
+     7,
+     2
+    ],
+    [
+     13,
+     2
+    ],
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": 7,
+   "size": 3,
+   "top_entities": [
+    "Cas [ORG]",
+    "intel [ORG]",
+    "Ecm [ORG]"
+   ],
+   "top_docs": [
+    "CIA-UAP-003-THE_CENTRAL_INTELLIGENCE_AGENCY_AND_OVERHEAD_RECONNAISSANCE-THE_U-2_AND_OXCART_PROGRAMS_1954-1974",
+    "DOW-UAP-D58-Range-Fouler-Debrief-NA-October-2020",
+    "DOW-UAP-D090_Range-Fouler-Debrief_Eastern-US_2019",
+    "DOW-UAP-D44-Range-Fouler-Arabian-Sea-October-2020",
+    "DOW-UAP-D56-Range-Fouler-Debrief-Arabian-Sea-August-2020",
+    "DOW-UAP-D091_Range-Fouler-Debrief_Atlantic-Ocean_2020",
+    "DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009",
+    "DOE-UAP-D005_Pantex-Unidentified-Object-Incident-Report_2015"
+   ],
+   "dominant_topics": [
+    [
+     12,
+     6
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     7,
+     1
+    ]
+   ]
+  },
+  {
+   "id": 8,
+   "size": 2,
+   "top_entities": [
+    "Uncla [ORG]",
+    "Dni [ORG]"
+   ],
+   "top_docs": [
+    "059UAP00013",
+    "DOW-UAP-D102_Project-Blue-Book-File-on-Tremonton-Film-Utah-1952"
+   ],
+   "dominant_topics": [
+    [
+     7,
+     1
+    ],
+    [
+     11,
+     1
+    ]
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "entity": "United States",
+   "label": "PLACE",
+   "betweenness": 0.0774,
+   "n_docs": 88,
+   "topics_spanned": 10,
+   "series": [
+    "18_100754",
+    "255_413270",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOE-UAP",
+    "DOW-UAP",
+    "DoW",
+    "FBI-UAP"
+   ]
+  },
+  {
+   "entity": "Washington",
+   "label": "PLACE",
+   "betweenness": 0.0659,
+   "n_docs": 96,
+   "topics_spanned": 12,
+   "series": [
+    "18_6369445",
+    "342_HS1-416511228_box186_319.1-Flying-Discs-1949",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOW-UAP",
+    "FBI-UAP",
+    "LLE-UAP",
+    "NASA-UAP"
+   ]
+  },
+  {
+   "entity": "Air Force",
+   "label": "ORG",
+   "betweenness": 0.0555,
+   "n_docs": 66,
+   "topics_spanned": 12,
+   "series": [
+    "18_6369445",
+    "255_413270",
+    "331_120752",
+    "341_110448",
+    "59_64634",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOE-UAP"
+   ]
+  },
+  {
+   "entity": "California",
+   "label": "PLACE",
+   "betweenness": 0.0459,
+   "n_docs": 55,
+   "topics_spanned": 12,
+   "series": [
+    "18_100754",
+    "18_6369445",
+    "342_HS1-416511228_box186_319.1-Flying-Discs-1949",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOE-UAP",
+    "DOW-UAP",
+    "FBI-UAP"
+   ]
+  },
+  {
+   "entity": "Ohio",
+   "label": "PLACE",
+   "betweenness": 0.0342,
+   "n_docs": 46,
+   "topics_spanned": 11,
+   "series": [
+    "18_100754",
+    "18_6369445",
+    "255_413270",
+    "342_HS1-416511228_box186_319.1-Flying-Discs-1949",
+    "38_143685",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOE-UAP"
+   ]
+  },
+  {
+   "entity": "Texas",
+   "label": "PLACE",
+   "betweenness": 0.0269,
+   "n_docs": 43,
+   "topics_spanned": 9,
+   "series": [
+    "18_6369445",
+    "255_413270",
+    "65_HS1-101634279",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOE-UAP",
+    "DOW-UAP",
+    "NASA-UAP"
+   ]
+  },
+  {
+   "entity": "New York",
+   "label": "PLACE",
+   "betweenness": 0.0256,
+   "n_docs": 48,
+   "topics_spanned": 10,
+   "series": [
+    "059UAP00011",
+    "255_413270",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOE-UAP",
+    "DOW-UAP",
+    "FBI-UAP"
+   ]
+  },
+  {
+   "entity": "Air",
+   "label": "ORG",
+   "betweenness": 0.0243,
+   "n_docs": 35,
+   "topics_spanned": 11,
+   "series": [
+    "18_100754",
+    "18_6369445",
+    "255_413270",
+    "342_HS1-416511228_box186_319.1-Flying-Discs-1949",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOW-UAP",
+    "FBI-UAP"
+   ]
+  },
+  {
+   "entity": "American",
+   "label": "NORP",
+   "betweenness": 0.0215,
+   "n_docs": 37,
+   "topics_spanned": 11,
+   "series": [
+    "255_413270",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOW-UAP",
+    "FBI-UAP",
+    "NASA-UAP",
+    "USG-UAP"
+   ]
+  },
+  {
+   "entity": "Navy",
+   "label": "ORG",
+   "betweenness": 0.0215,
+   "n_docs": 40,
+   "topics_spanned": 12,
+   "series": [
+    "255_413270",
+    "342_HS1-416511228_box186_319.1-Flying-Discs-1949",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOE-UAP",
+    "DOW-UAP",
+    "NASA-UAP"
+   ]
+  },
+  {
+   "entity": "Nasa",
+   "label": "ORG",
+   "betweenness": 0.0164,
+   "n_docs": 48,
+   "topics_spanned": 11,
+   "series": [
+    "255_413270",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOS-UAP",
+    "DOW-UAP",
+    "EOP-UAP",
+    "NASA-UAP",
+    "USG-UAP"
+   ]
+  },
+  {
+   "entity": "Florida",
+   "label": "PLACE",
+   "betweenness": 0.0159,
+   "n_docs": 30,
+   "topics_spanned": 11,
+   "series": [
+    "18_6369445",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOW-UAP",
+    "FBI-UAP",
+    "NASA-UAP",
+    "USG-UAP"
+   ]
+  },
+  {
+   "entity": "Army",
+   "label": "ORG",
+   "betweenness": 0.0152,
+   "n_docs": 31,
+   "topics_spanned": 11,
+   "series": [
+    "255_413270",
+    "331_120752",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOW-UAP",
+    "FBI-UAP",
+    "NASA-UAP",
+    "USG-UAP"
+   ]
+  },
+  {
+   "entity": "Earth",
+   "label": "PLACE",
+   "betweenness": 0.0126,
+   "n_docs": 49,
+   "topics_spanned": 7,
+   "series": [
+    "059UAP00012",
+    "059UAP00013",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOW-UAP",
+    "FBI-UAP",
+    "NASA-UAP",
+    "USG-UAP"
+   ]
+  },
+  {
+   "entity": "Colorado",
+   "label": "PLACE",
+   "betweenness": 0.0126,
+   "n_docs": 39,
+   "topics_spanned": 8,
+   "series": [
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOW-UAP",
+    "FBI-UAP",
+    "ICA-UAP",
+    "LLE-UAP",
+    "NASA-UAP",
+    "USG-UAP"
+   ]
+  },
+  {
+   "entity": "Attn",
+   "label": "ORG",
+   "betweenness": 0.0122,
+   "n_docs": 62,
+   "topics_spanned": 10,
+   "series": [
+    "18_100754",
+    "18_6369445",
+    "331_120752",
+    "342_HS1-416511228_box186_319.1-Flying-Discs-1949",
+    "65_HS1-834228961",
+    "DOW-UAP",
+    "NASA-UAP"
+   ]
+  },
+  {
+   "entity": "Cia",
+   "label": "ORG",
+   "betweenness": 0.0122,
+   "n_docs": 34,
+   "topics_spanned": 8,
+   "series": [
+    "059UAP00013",
+    "255_413270",
+    "342_HS1-416511228_box186_319.1-Flying-Discs-1949",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOS-UAP",
+    "DOW-UAP",
+    "EOP-UAP"
+   ]
+  },
+  {
+   "entity": "Houston",
+   "label": "PLACE",
+   "betweenness": 0.0119,
+   "n_docs": 30,
+   "topics_spanned": 7,
+   "series": [
+    "18_6369445",
+    "255_t_763_r1b_transcripts",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOW-UAP",
+    "NASA-UAP",
+    "USG-UAP"
+   ]
+  },
+  {
+   "entity": "sec",
+   "label": "ORG",
+   "betweenness": 0.0094,
+   "n_docs": 31,
+   "topics_spanned": 10,
+   "series": [
+    "38_143685",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOW-UAP",
+    "NASA-UAP",
+    "USG-UAP"
+   ]
+  },
+  {
+   "entity": "Mars",
+   "label": "PLACE",
+   "betweenness": 0.0092,
+   "n_docs": 30,
+   "topics_spanned": 8,
+   "series": [
+    "255_413270",
+    "59_214434",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOW-UAP",
+    "NASA-UAP",
+    "USG-UAP"
+   ]
+  },
+  {
+   "entity": "Japan",
+   "label": "PLACE",
+   "betweenness": 0.0091,
+   "n_docs": 32,
+   "topics_spanned": 11,
+   "series": [
+    "255_413270",
+    "342_HS1-416511228_box186_319.1-Flying-Discs-1949",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOW-UAP",
+    "NASA-UAP",
+    "USG-UAP"
+   ]
+  },
+  {
+   "entity": "Russian",
+   "label": "NORP",
+   "betweenness": 0.0089,
+   "n_docs": 30,
+   "topics_spanned": 8,
+   "series": [
+    "059UAP00011",
+    "059UAP00012",
+    "18_100754",
+    "255_413270",
+    "342_HS1-416511228_box186_319.1-Flying-Discs-1949",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOE-UAP"
+   ]
+  },
+  {
+   "entity": "New Mexico",
+   "label": "PLACE",
+   "betweenness": 0.0077,
+   "n_docs": 32,
+   "topics_spanned": 8,
+   "series": [
+    "18_100754",
+    "255_413270",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOW-UAP",
+    "FBI-UAP",
+    "NASA-UAP",
+    "USG-UAP"
+   ]
+  },
+  {
+   "entity": "State",
+   "label": "ORG",
+   "betweenness": 0.0076,
+   "n_docs": 24,
+   "topics_spanned": 8,
+   "series": [
+    "255_413270",
+    "342_HS1-416511228_box186_319.1-Flying-Discs-1949",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOW-UAP",
+    "EOP-UAP",
+    "FBI-UAP",
+    "NASA-UAP"
+   ]
+  },
+  {
+   "entity": "Nnd",
+   "label": "ORG",
+   "betweenness": 0.0073,
+   "n_docs": 34,
+   "topics_spanned": 5,
+   "series": [
+    "18_100754",
+    "18_6369445",
+    "331_120752",
+    "341_110448",
+    "59_64634",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOE-UAP"
+   ]
+  },
+  {
+   "entity": "Ill",
+   "label": "PLACE",
+   "betweenness": 0.0069,
+   "n_docs": 22,
+   "topics_spanned": 9,
+   "series": [
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOW-UAP",
+    "NASA-UAP"
+   ]
+  },
+  {
+   "entity": "Chicago",
+   "label": "PLACE",
+   "betweenness": 0.0068,
+   "n_docs": 19,
+   "topics_spanned": 6,
+   "series": [
+    "255_413270",
+    "65_HS1-834228961",
+    "DOW-UAP",
+    "FBI-UAP",
+    "NASA-UAP"
+   ]
+  },
+  {
+   "entity": "Calif",
+   "label": "PLACE",
+   "betweenness": 0.0068,
+   "n_docs": 25,
+   "topics_spanned": 8,
+   "series": [
+    "18_100754",
+    "65_HS1-834228961",
+    "DOW-UAP",
+    "FBI-UAP",
+    "NASA-UAP"
+   ]
+  },
+  {
+   "entity": "Arizona",
+   "label": "PLACE",
+   "betweenness": 0.0067,
+   "n_docs": 28,
+   "topics_spanned": 8,
+   "series": [
+    "255_413270",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOE-UAP",
+    "DOW-UAP",
+    "FBI-UAP",
+    "NASA-UAP"
+   ]
+  },
+  {
+   "entity": "Agency",
+   "label": "ORG",
+   "betweenness": 0.0066,
+   "n_docs": 27,
+   "topics_spanned": 10,
+   "series": [
+    "255_413270",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOW-UAP",
+    "FBI-UAP",
+    "NASA-UAP",
+    "USG-UAP"
+   ]
+  },
+  {
+   "entity": "Los Angeles",
+   "label": "PLACE",
+   "betweenness": 0.0065,
+   "n_docs": 26,
+   "topics_spanned": 9,
+   "series": [
+    "255_413270",
+    "38_143685",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOW-UAP",
+    "FBI-UAP",
+    "NASA-UAP"
+   ]
+  },
+  {
+   "entity": "Canada",
+   "label": "PLACE",
+   "betweenness": 0.0065,
+   "n_docs": 24,
+   "topics_spanned": 7,
+   "series": [
+    "255_413270",
+    "342_HS1-416511228_box186_319.1-Flying-Discs-1949",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOW-UAP",
+    "FBI-UAP"
+   ]
+  },
+  {
+   "entity": "Oregon",
+   "label": "PLACE",
+   "betweenness": 0.0058,
+   "n_docs": 24,
+   "topics_spanned": 8,
+   "series": [
+    "18_100754",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOW-UAP",
+    "FBI-UAP"
+   ]
+  },
+  {
+   "entity": "Defense",
+   "label": "ORG",
+   "betweenness": 0.0057,
+   "n_docs": 23,
+   "topics_spanned": 7,
+   "series": [
+    "255_413270",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOS-UAP",
+    "DOW-UAP",
+    "USG-UAP"
+   ]
+  },
+  {
+   "entity": "Alaska",
+   "label": "PLACE",
+   "betweenness": 0.0057,
+   "n_docs": 21,
+   "topics_spanned": 9,
+   "series": [
+    "18_6369445",
+    "255_413270",
+    "342_HS1-416511228_box186_319.1-Flying-Discs-1949",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOE-UAP",
+    "DOW-UAP"
+   ]
+  },
+  {
+   "entity": "Intelligence",
+   "label": "ORG",
+   "betweenness": 0.0057,
+   "n_docs": 33,
+   "topics_spanned": 7,
+   "series": [
+    "18_100754",
+    "18_6369445",
+    "342_HS1-416511228_box186_319.1-Flying-Discs-1949",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOW-UAP"
+   ]
+  },
+  {
+   "entity": "Osi",
+   "label": "ORG",
+   "betweenness": 0.0056,
+   "n_docs": 24,
+   "topics_spanned": 8,
+   "series": [
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOE-UAP",
+    "DOW-UAP",
+    "FBI-UAP"
+   ]
+  },
+  {
+   "entity": "Pentagon",
+   "label": "ORG",
+   "betweenness": 0.0054,
+   "n_docs": 21,
+   "topics_spanned": 7,
+   "series": [
+    "255_413270",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOW-UAP",
+    "USG-UAP"
+   ]
+  },
+  {
+   "entity": "Virginia",
+   "label": "PLACE",
+   "betweenness": 0.0054,
+   "n_docs": 21,
+   "topics_spanned": 9,
+   "series": [
+    "255_413270",
+    "65_HS1-834228961",
+    "CIA-UAP",
+    "DOE-UAP",
+    "DOW-UAP",
+    "FBI-UAP",
+    "NASA-UAP"
+   ]
+  },
+  {
+   "entity": "San Francisco",
+   "label": "PLACE",
+   "betweenness": 0.0052,
+   "n_docs": 22,
+   "topics_spanned": 9,
+   "series": [
+    "18_6369445",
+    "342_HS1-416511228_box186_319.1-Flying-Discs-1949",
+    "65_HS1-834228961",
+    "DOW-UAP"
+   ]
+  }
+ ],
+ "top_pagerank": [
+  [
+   "Washington",
+   "PLACE",
+   0.00896,
+   96
+  ],
+  [
+   "United States",
+   "PLACE",
+   0.00894,
+   88
+  ],
+  [
+   "Air Force",
+   "ORG",
+   0.00754,
+   66
+  ],
+  [
+   "California",
+   "PLACE",
+   0.00731,
+   55
+  ],
+  [
+   "Ohio",
+   "PLACE",
+   0.00642,
+   46
+  ],
+  [
+   "Air",
+   "ORG",
+   0.00582,
+   35
+  ],
+  [
+   "New York",
+   "PLACE",
+   0.00576,
+   48
+  ],
+  [
+   "Texas",
+   "PLACE",
+   0.00565,
+   43
+  ],
+  [
+   "American",
+   "NORP",
+   0.0055,
+   37
+  ],
+  [
+   "Navy",
+   "ORG",
+   0.00536,
+   40
+  ],
+  [
+   "Army",
+   "ORG",
+   0.00463,
+   31
+  ],
+  [
+   "Florida",
+   "PLACE",
+   0.00414,
+   30
+  ],
+  [
+   "Los Angeles",
+   "PLACE",
+   0.00377,
+   26
+  ],
+  [
+   "Russian",
+   "NORP",
+   0.00372,
+   30
+  ],
+  [
+   "Earth",
+   "PLACE",
+   0.0037,
+   49
+  ],
+  [
+   "Houston",
+   "PLACE",
+   0.00363,
+   30
+  ],
+  [
+   "Nasa",
+   "ORG",
+   0.00362,
+   48
+  ],
+  [
+   "Colorado",
+   "PLACE",
+   0.00353,
+   39
+  ],
+  [
+   "Attn",
+   "ORG",
+   0.00345,
+   62
+  ],
+  [
+   "Calif",
+   "PLACE",
+   0.00342,
+   25
+  ],
+  [
+   "Chicago",
+   "PLACE",
+   0.00339,
+   19
+  ],
+  [
+   "Mars",
+   "PLACE",
+   0.00337,
+   30
+  ],
+  [
+   "Ill",
+   "PLACE",
+   0.00335,
+   22
+  ],
+  [
+   "Japan",
+   "PLACE",
+   0.00332,
+   32
+  ],
+  [
+   "State",
+   "ORG",
+   0.00332,
+   24
+  ],
+  [
+   "New Mexico",
+   "PLACE",
+   0.00331,
+   32
+  ],
+  [
+   "Pentagon",
+   "ORG",
+   0.00331,
+   21
+  ],
+  [
+   "Russia",
+   "PLACE",
+   0.00329,
+   30
+  ],
+  [
+   "Oregon",
+   "PLACE",
+   0.00329,
+   24
+  ],
+  [
+   "Arizona",
+   "PLACE",
+   0.00327,
+   28
+  ],
+  [
+   "Cia",
+   "ORG",
+   0.00327,
+   34
+  ],
+  [
+   "Sac",
+   "ORG",
+   0.00325,
+   25
+  ],
+  [
+   "sec",
+   "ORG",
+   0.00319,
+   31
+  ],
+  [
+   "Osi",
+   "ORG",
+   0.00311,
+   24
+  ],
+  [
+   "Intelligence",
+   "ORG",
+   0.00307,
+   33
+  ],
+  [
+   "Illinois",
+   "PLACE",
+   0.00295,
+   23
+  ],
+  [
+   "San Francisco",
+   "PLACE",
+   0.00292,
+   22
+  ],
+  [
+   "Utah",
+   "PLACE",
+   0.00284,
+   20
+  ],
+  [
+   "Virginia",
+   "PLACE",
+   0.00281,
+   21
+  ],
+  [
+   "Mexico",
+   "PLACE",
+   0.0028,
+   22
+  ],
+  [
+   "Canada",
+   "PLACE",
+   0.00276,
+   24
+  ],
+  [
+   "Maryland",
+   "PLACE",
+   0.00275,
+   20
+  ],
+  [
+   "Seattle",
+   "PLACE",
+   0.00273,
+   23
+  ],
+  [
+   "German",
+   "NORP",
+   0.00271,
+   26
+  ],
+  [
+   "Defense",
+   "ORG",
+   0.00269,
+   23
+  ],
+  [
+   "Alaska",
+   "PLACE",
+   0.00266,
+   21
+  ],
+  [
+   "Denver",
+   "PLACE",
+   0.00265,
+   20
+  ],
+  [
+   "East",
+   "PLACE",
+   0.00264,
+   23
+  ],
+  [
+   "America",
+   "PLACE",
+   0.00261,
+   20
+  ],
+  [
+   "Germany",
+   "PLACE",
+   0.0026,
+   28
+  ],
+  [
+   "Ill",
+   "PERSON",
+   0.00259,
+   20
+  ],
+  [
+   "Europe",
+   "PLACE",
+   0.00256,
+   22
+  ],
+  [
+   "Nnd",
+   "ORG",
+   0.00255,
+   34
+  ],
+  [
+   "Michigan",
+   "PLACE",
+   0.00253,
+   17
+  ],
+  [
+   "United States Air Force",
+   "ORG",
+   0.00253,
+   20
+  ],
+  [
+   "China",
+   "PLACE",
+   0.00251,
+   21
+  ],
+  [
+   "Australia",
+   "PLACE",
+   0.0024,
+   21
+  ],
+  [
+   "Dayton",
+   "PLACE",
+   0.00238,
+   17
+  ],
+  [
+   "Agency",
+   "ORG",
+   0.00234,
+   27
+  ],
+  [
+   "Headquarters",
+   "PERSON",
+   0.00229,
+   19
+  ]
+ ],
+ "codename_xref": [
+  {
+   "codename": "pursue",
+   "tier": "OFFICIAL",
+   "docs": [
+    "059UAP00012",
+    "255_413270_UFO's_and_Defense_What_Should_we_Prepare_For",
+    "65_HS1-834228961_62-HQ-83894_Section_3",
+    "65_HS1-834228961_62-HQ-83894_Section_9",
+    "USPER-Statement-Redacted",
+    "ODNI-UAP-D001_USPER_Narrative_Senior_USIC",
+    "CIA-UAP-003-THE_CENTRAL_INTELLIGENCE_AGENCY_AND_OVERHEAD_RECONNAISSANCE-THE_U-2_AND_OXCART_PROGRAMS_1954-1974",
+    "DOW-UAP-D088_US-AirForce_Analysis-of-Flying-Objects-in-the-US_101-172",
+    "USG-UAP-D001_Congress-WhiteHouse-UFO-Correspondence_1998",
+    "DOW-UAP-D092_DAF-Committee-to-Review-Project-Bluebook_1966-1967",
+    "DOW-UAP-D100_Air-Materiel-Command-Report-on-UFOs_1947-1948",
+    "DOW-UAP-D111_AAWSAP-Solicitation-and-Original-Order-September-22-2008",
+    "DOW-UAP-D125_AAWSA-DIRD-Inertial-Electrostatic-Confinement-Fusion-March-10-2010",
+    "DOW-UAP-D134_AAWSAP-DIRD-Maverick-Inventor-Versus-Corporate-Inventor-Where-Will-the-Next-Major-Innovations-Arise-March-30-2010",
+    "DOW-UAP-D142_AAWSAP-DIRD-Concepts-for-Extracting-Energy-from-the-Quantum-Vacuum-April-6-2010",
+    "DOW-UAP-D169-BAASS_Monthly_Report-March_2009",
+    "DOW-UAP-D171-BAASS_Monthly_Report_June_2009",
+    "DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009",
+    "DOW-UAP-D188-Review_of_AAWSAP_Contract_Deliverables_October-2009"
+   ],
+   "n_docs": 19
+  },
+  {
+   "codename": "project sign",
+   "tier": "OFFICIAL",
+   "docs": [
+    "18_6369445_General_1948_Vol_1",
+    "DOE-UAP-D004_Los-Alamos-Conference-on-Aerial-Phenomena_1949",
+    "DOW-UAP-D100_Air-Materiel-Command-Report-on-UFOs_1947-1948",
+    "DOW-UAP-D175-BAASS_Self-Assessment_of_UAP_Analysis_Capabilities_November_2010",
+    "DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009"
+   ],
+   "n_docs": 5
+  },
+  {
+   "codename": "blue book",
+   "tier": "OFFICIAL",
+   "docs": [
+    "255_413270_UFO's_and_Defense_What_Should_we_Prepare_For",
+    "65_HS1-834228961_62-HQ-83894_Section_10",
+    "65_HS1-834228961_62-HQ-83894_Section_6",
+    "65_HS1-834228961_62-HQ-83894_Section_8",
+    "65_HS1-834228961_62-HQ-83894_Section_9",
+    "65_HS1-834228961_62-HQ-83894_Serial_449",
+    "CIA-UAP-003-THE_CENTRAL_INTELLIGENCE_AGENCY_AND_OVERHEAD_RECONNAISSANCE-THE_U-2_AND_OXCART_PROGRAMS_1954-1974",
+    "FBI-UAP-D012_Newark-Field-Office_1952-1967",
+    "NASA-UAP-D015_Astronaut-Scientific-Debriefings_1962-1963",
+    "NASA-UAP-D018_Gemini-4_Experiment-Debriefing_1967",
+    "USG-UAP-D001_Congress-WhiteHouse-UFO-Correspondence_1998",
+    "DOW-UAP-D092_DAF-Committee-to-Review-Project-Bluebook_1966-1967",
+    "DOW-UAP-D096_Correspondence-Relating-to-Project-Blue-Book_1955",
+    "DOW-UAP-D102_Project-Blue-Book-File-on-Tremonton-Film-Utah-1952",
+    "DOW-UAP-D105_US-Air-Force-Flying-Discs-File-September-December-1952",
+    "DOW-UAP-D154_Transcript-of-a-Presentation-by-Captain-Edward-J-Ruppelt-1952",
+    "DOW-UAP-D167-Project_Capella-December-2008",
+    "DOW-UAP-D168-BAASS_Project_Management_Plan-December_2008",
+    "DOW-UAP-D169-BAASS_Monthly_Report-March_2009",
+    "DOW-UAP-D175-BAASS_Self-Assessment_of_UAP_Analysis_Capabilities_November_2010"
+   ],
+   "n_docs": 22
+  },
+  {
+   "codename": "condon report",
+   "tier": "OFFICIAL",
+   "docs": [
+    "255_413270_UFO's_and_Defense_What_Should_we_Prepare_For",
+    "USG-UAP-D001_Congress-WhiteHouse-UFO-Correspondence_1998",
+    "DOW-UAP-D092_DAF-Committee-to-Review-Project-Bluebook_1966-1967"
+   ],
+   "n_docs": 3
+  },
+  {
+   "codename": "gepan",
+   "tier": "OFFICIAL",
+   "docs": [
+    "255_413270_UFO's_and_Defense_What_Should_we_Prepare_For",
+    "DOW-UAP-D167-Project_Capella-December-2008",
+    "DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009"
+   ],
+   "n_docs": 3
+  },
+  {
+   "codename": "sepra",
+   "tier": "OFFICIAL",
+   "docs": [
+    "255_413270_UFO's_and_Defense_What_Should_we_Prepare_For"
+   ],
+   "n_docs": 1
+  },
+  {
+   "codename": "bogey",
+   "tier": "GENERIC",
+   "docs": [
+    "255_t_763_r1b_transcripts",
+    "331_120752_Numeric_Files_1944\u20131945_37153_German_Armament_Equipment_Documents",
+    "USG-UAP-D001_Congress-WhiteHouse-UFO-Correspondence_1998"
+   ],
+   "n_docs": 3
+  },
+  {
+   "codename": "project blue book",
+   "tier": "OFFICIAL",
+   "docs": [
+    "65_HS1-834228961_62-HQ-83894_Section_10",
+    "65_HS1-834228961_62-HQ-83894_Section_6",
+    "65_HS1-834228961_62-HQ-83894_Section_8",
+    "65_HS1-834228961_62-HQ-83894_Serial_449",
+    "FBI-UAP-D012_Newark-Field-Office_1952-1967",
+    "USG-UAP-D001_Congress-WhiteHouse-UFO-Correspondence_1998",
+    "DOW-UAP-D092_DAF-Committee-to-Review-Project-Bluebook_1966-1967",
+    "DOW-UAP-D096_Correspondence-Relating-to-Project-Blue-Book_1955",
+    "DOW-UAP-D102_Project-Blue-Book-File-on-Tremonton-Film-Utah-1952",
+    "DOW-UAP-D105_US-Air-Force-Flying-Discs-File-September-December-1952",
+    "DOW-UAP-D167-Project_Capella-December-2008",
+    "DOW-UAP-D168-BAASS_Project_Management_Plan-December_2008",
+    "DOW-UAP-D169-BAASS_Monthly_Report-March_2009",
+    "DOW-UAP-D175-BAASS_Self-Assessment_of_UAP_Analysis_Capabilities_November_2010",
+    "DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009",
+    "DOW-UAP-D208-Unresolved_UAP_Report_California-1965"
+   ],
+   "n_docs": 16
+  },
+  {
+   "codename": "project grudge",
+   "tier": "OFFICIAL",
+   "docs": [
+    "65_HS1-834228961_62-HQ-83894_Section_4",
+    "DOW-UAP-D175-BAASS_Self-Assessment_of_UAP_Analysis_Capabilities_November_2010",
+    "DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009"
+   ],
+   "n_docs": 3
+  },
+  {
+   "codename": "project twinkle",
+   "tier": "OFFICIAL",
+   "docs": [
+    "65_HS1-834228961_62-HQ-83894_Section_6",
+    "DOW-UAP-D175-BAASS_Self-Assessment_of_UAP_Analysis_Capabilities_November_2010",
+    "DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009"
+   ],
+   "n_docs": 3
+  },
+  {
+   "codename": "aaro",
+   "tier": "OFFICIAL",
+   "docs": [
+    "DOW-UAP-D10-Mission-Report-Middle-East-May-2022",
+    "DOW-UAP-D12-Mission-Report-Iraq-May-2022",
+    "DOW-UAP-D14-Mission-Report-Iraq-May-2022",
+    "DOW-UAP-D16-Mission-Report-Syria-July-2022",
+    "DOW-UAP-D18-Mission-Report-Iraq-December-2022",
+    "DOW-UAP-D19-Mission-Report-Syria-February-21-2023",
+    "DOW-UAP-D20-Mission-Report-Iraq-2023",
+    "DOW-UAP-D23-Mission-Report-United-Arab-Emirates-October-2023",
+    "DOW-UAP-D25-Mission-Report-Greece-January-2024",
+    "DOW-UAP-D27-Mission-Report-United-Arab-Emirates-October-2023",
+    "DOW-UAP-D28-Mission-Report-East-China-Sea-2024",
+    "DOW-UAP-D32-Mission-Report,-Syria-October-2024",
+    "DOW-UAP-D33-Mission-Report-Greece-October-2023",
+    "DOW-UAP-D35-Mission-Report-Greece-October-2023",
+    "DOW-UAP-D38-Range-Fouler-Debrief-Middle-East-May-2020",
+    "DOW-UAP-D55-Mission-Report-Syria-November-2016",
+    "DOW-UAP-D58-Range-Fouler-Debrief-NA-October-2020",
+    "DOW-UAP-D60-Mission-Report-Persian-Gulf-August-2020",
+    "DOW-UAP-D63-Mission-Report-Strait-of-Hormuz-October-2020",
+    "DOW-UAP-D65-Mission-Report-Persian-Gulf-July-2020"
+   ],
+   "n_docs": 38
+  },
+  {
+   "codename": "skunk works",
+   "tier": "CONTRACTOR",
+   "docs": [
+    "CIA-UAP-003-THE_CENTRAL_INTELLIGENCE_AGENCY_AND_OVERHEAD_RECONNAISSANCE-THE_U-2_AND_OXCART_PROGRAMS_1954-1974",
+    "DOW-UAP-D134_AAWSAP-DIRD-Maverick-Inventor-Versus-Corporate-Inventor-Where-Will-the-Next-Major-Innovations-Arise-March-30-2010",
+    "DOW-UAP-D175-BAASS_Self-Assessment_of_UAP_Analysis_Capabilities_November_2010"
+   ],
+   "n_docs": 3
+  },
+  {
+   "codename": "oxcart",
+   "tier": "OFFICIAL",
+   "docs": [
+    "CIA-UAP-003-THE_CENTRAL_INTELLIGENCE_AGENCY_AND_OVERHEAD_RECONNAISSANCE-THE_U-2_AND_OXCART_PROGRAMS_1954-1974",
+    "CIA-UAP-D022_Unidentified-Flying-Object-Reported-near-Puerto-Rico_1965"
+   ],
+   "n_docs": 2
+  },
+  {
+   "codename": "aquatone",
+   "tier": "OFFICIAL",
+   "docs": [
+    "CIA-UAP-003-THE_CENTRAL_INTELLIGENCE_AGENCY_AND_OVERHEAD_RECONNAISSANCE-THE_U-2_AND_OXCART_PROGRAMS_1954-1974"
+   ],
+   "n_docs": 1
+  },
+  {
+   "codename": "mj-12",
+   "tier": "FABRICATED",
+   "docs": [
+    "USG-UAP-D001_Congress-WhiteHouse-UFO-Correspondence_1998"
+   ],
+   "n_docs": 1
+  },
+  {
+   "codename": "project pounce",
+   "tier": "OFFICIAL",
+   "docs": [
+    "DOW-UAP-D092_DAF-Committee-to-Review-Project-Bluebook_1966-1967"
+   ],
+   "n_docs": 1
+  },
+  {
+   "codename": "baass",
+   "tier": "CONTRACTOR",
+   "docs": [
+    "DOW-UAP-D111_AAWSAP-Solicitation-and-Original-Order-September-22-2008",
+    "DOW-UAP-D166-MUFON-Reports_Prepared_for_BAASS-November_2008",
+    "DOW-UAP-D167-Project_Capella-December-2008",
+    "DOW-UAP-D168-BAASS_Project_Management_Plan-December_2008",
+    "DOW-UAP-D169-BAASS_Monthly_Report-March_2009",
+    "DOW-UAP-D170-BAASS_Montly_Report_April_2009",
+    "DOW-UAP-D171-BAASS_Monthly_Report_June_2009",
+    "DOW-UAP-D173-BAASS_Monthly_Report_November_2009",
+    "DOW-UAP-D174-Utah_Ranch_Investigation_Report_April_2010",
+    "DOW-UAP-D175-BAASS_Self-Assessment_of_UAP_Analysis_Capabilities_November_2010",
+    "DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009",
+    "DOW-UAP-D183-Correspondence_from_Senator_Harry_Reid_June_24-2009",
+    "DOW-UAP-D184-AAWSAP_Talking_Paper_for_Senator_Reid_Engagement_May-2009",
+    "DOW-UAP-D186-DIA_Information_Memorandum_on_AATIP_AAWSAP_December-2010",
+    "DOW-UAP-D187-DIA_Talking_Paper_for_Senator_Reid_Engagement_January-2009",
+    "DOW-UAP-D188-Review_of_AAWSAP_Contract_Deliverables_October-2009"
+   ],
+   "n_docs": 16
+  },
+  {
+   "codename": "aurora",
+   "tier": "ALLEGED",
+   "docs": [
+    "65_HS1-834228961_62-HQ-83894_Section_6",
+    "DOW-UAP-D48-Report-September-1996",
+    "CIA-UAP-002_Scientific-Advisory-Panel-on-Unidentified-Flying-Objects_Report_1952-1953",
+    "NASA-UAP-D017_Preliminary-Gemini-4-Crew-Debriefing_Part2_1965",
+    "NASA-UAP-D018_Gemini-4_Experiment-Debriefing_1967",
+    "NASA-UAP-D020_Gemini-5-Technical-Debriefing_Part2_1965",
+    "NASA-UAP-D021_Gemini-7-Technical-Debriefing_1965",
+    "DOE-UAP-D004_Los-Alamos-Conference-on-Aerial-Phenomena_1949",
+    "DOW-UAP-D092_DAF-Committee-to-Review-Project-Bluebook_1966-1967",
+    "DOW-UAP-D148_AAWSAP-DIRD-Detection-and-High-Resolution-Tracking-of-Vehicles-at-Hypersonic-Velocities-November-20-2010",
+    "DOW-UAP-D154_Transcript-of-a-Presentation-by-Captain-Edward-J-Ruppelt-1952",
+    "DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009"
+   ],
+   "n_docs": 12
+  },
+  {
+   "codename": "geipan",
+   "tier": "OFFICIAL",
+   "docs": [
+    "DOW-UAP-D167-Project_Capella-December-2008",
+    "DOW-UAP-D168-BAASS_Project_Management_Plan-December_2008",
+    "DOW-UAP-D170-BAASS_Montly_Report_April_2009",
+    "DOW-UAP-D171-BAASS_Monthly_Report_June_2009",
+    "DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009"
+   ],
+   "n_docs": 5
+  },
+  {
+   "codename": "tr-3b",
+   "tier": "ALLEGED",
+   "docs": [
+    "DOW-UAP-D173-BAASS_Monthly_Report_November_2009"
+   ],
+   "n_docs": 1
+  },
+  {
+   "codename": "robertson panel",
+   "tier": "OFFICIAL",
+   "docs": [
+    "DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009"
+   ],
+   "n_docs": 1
+  },
+  {
+   "codename": "condign",
+   "tier": "OFFICIAL",
+   "docs": [
+    "DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009"
+   ],
+   "n_docs": 1
+  },
+  {
+   "codename": "grill flame",
+   "tier": "OFFICIAL",
+   "docs": [
+    "DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009"
+   ],
+   "n_docs": 1
+  },
+  {
+   "codename": "center lane",
+   "tier": "OFFICIAL",
+   "docs": [
+    "DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009"
+   ],
+   "n_docs": 1
+  },
+  {
+   "codename": "sun streak",
+   "tier": "OFFICIAL",
+   "docs": [
+    "DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009"
+   ],
+   "n_docs": 1
+  },
+  {
+   "codename": "star gate",
+   "tier": "OFFICIAL",
+   "docs": [
+    "DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009"
+   ],
+   "n_docs": 1
+  },
+  {
+   "codename": "aatip",
+   "tier": "OFFICIAL",
+   "docs": [
+    "DOW-UAP-D183-Correspondence_from_Senator_Harry_Reid_June_24-2009"
+   ],
+   "n_docs": 1
+  }
+ ]
+}
