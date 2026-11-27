@@ -25,9 +25,16 @@ def probe(p):
     return {'w': int(v['width']), 'h': int(v['height']), 'fps': float(n) / max(float(d), 1),
             'dur': float(j['format'].get('duration', 0)), 'audio': bool(a), 'codec': v.get('codec_name')}
 
-def frames(p, fps, H, color=False):
+def windows(dur):
+    """whole clip if <=150 s, else three 40 s windows at 5%, 45%, 85% (bounds compute; stated in the write-up)"""
+    if dur <= 150:
+        return [(0.0, dur)]
+    return [(round(dur * q, 2), 40.0) for q in (0.05, 0.45, 0.85)]
+
+def frames(p, fps, H, color=False, start=0.0, length=None):
     pix = 'bgr24' if color else 'gray'
-    cmd = ['ffmpeg', '-v', 'error', '-threads', '1', '-i', p, '-vf', f'fps={fps},scale={W}:{H}', '-f', 'rawvideo',
+    cmd = ['ffmpeg', '-v', 'error', '-threads', '1'] + (['-ss', str(start)] if start else []) + \
+          (['-t', str(length)] if length else []) + ['-i', p, '-vf', f'fps={fps},scale={W}:{H}', '-f', 'rawvideo',
            '-pix_fmt', pix, '-']
     pr = subprocess.Popen(cmd, stdout=subprocess.PIPE)
     n = W * H * (3 if color else 1)
@@ -39,10 +46,10 @@ def frames(p, fps, H, color=False):
         yield f.reshape(H, W, 3) if color else f.reshape(H, W)
     pr.wait()
 
-def masks(p, fps, H, max_frames=900):
+def masks(p, fps, H, win, max_frames=900):
     """static black rectangles (redaction), letterbox bars, static overlay symbology."""
     acc = []
-    for i, f in enumerate(frames(p, fps, H)):
+    for i, f in enumerate(frames(p, fps, H, start=win[0], length=win[1])):
         if i % 2 == 0:
             acc.append(f)
         if len(acc) >= max_frames // 2:
@@ -77,7 +84,7 @@ def detect(f, valid, k=7.0):
     v = r[valid > 0]
     if v.size < 1000:
         return [], 0.0
-    mad = float(np.median(np.abs(v - np.median(v)))) * 1.4826 + 1e-3
+    mad = max(float(np.median(np.abs(v - np.median(v)))) * 1.4826, 1.0)  # floor: 1 grey level (flat, compressed areas)
     m = (np.abs(r) > k * mad).astype(np.uint8)
     n, lab, st, cen = cv2.connectedComponentsWithStats(m, 8)
     c = []
@@ -88,6 +95,31 @@ def detect(f, valid, k=7.0):
             c.append((float(cen[i, 0]), float(cen[i, 1]), int(a), pk / mad))
     c.sort(key=lambda t: -t[3] * math.sqrt(t[2]))
     return c[:6], mad
+
+def central(f, valid, H):
+    """the object the pod is pointed at: dominant residual blob inside the central box (operators keep the
+    target on the reticle). Larger kernel and area limit than detect(), so resolved objects are caught."""
+    x0, x1, y0, y1 = int(0.3 * W), int(0.7 * W), int(0.25 * H), int(0.75 * H)
+    roi = f[y0:y1, x0:x1]; vm = valid[y0:y1, x0:x1]
+    if vm.mean() < 0.3:
+        return None
+    r = np.abs(roi.astype(np.float32) - cv2.medianBlur(roi, 31).astype(np.float32))
+    r[vm == 0] = 0
+    v = r[vm > 0]
+    mad = max(float(np.median(v)) * 1.4826, 1.0)
+    thr = max(6 * mad, 8.0)
+    m = (r > thr).astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+    n, lab, st, cen = cv2.connectedComponentsWithStats(m, 8)
+    best = None
+    for i in range(1, n):
+        a = st[i, 4]
+        if 3 <= a <= 0.05 * roi.size:
+            pk = float(r[lab == i].max()) / mad
+            sc = pk * math.sqrt(a)
+            if best is None or sc > best[3]:
+                best = (float(cen[i, 0] + x0), float(cen[i, 1] + y0), int(a), sc, pk)
+    return best
 
 def bg_flow(prev, cur, feat_mask):
     pts = cv2.goodFeaturesToTrack(prev, 300, 0.01, 8, mask=feat_mask)
@@ -157,42 +189,85 @@ def analyse(p, fps=10.0, out=None):
     if pr is None:
         return {'video': name, 'error': 'no video stream'}
     H = int(round(pr['h'] * W / pr['w'] / 2) * 2)
-    redact, letter, overlay, ms = masks(p, fps, H)
+    wins = windows(pr['dur'])
+    redact, letter, overlay, ms = masks(p, fps, H, wins[0])
     valid = ((redact == 0) & (letter == 0) & (overlay == 0)).astype(np.uint8)
-    valid = cv2.erode(valid, np.ones((7, 7), np.uint8))
+    valid = cv2.erode(valid, np.ones((13, 13), np.uint8))
+    valid[:10, :] = 0; valid[-10:, :] = 0; valid[:, :10] = 0; valid[:, -10:] = 0
     feat_mask = (valid * 255).astype(np.uint8)
-    trk = Tracker(gate=max(12.0, 120.0 / fps))
-    bg = {}; nfeat = []; prev = None; diffs = []; sats = []
-    for i, f in enumerate(frames(p, fps, H)):
-        if prev is not None:
-            d, nf = bg_flow(prev, f, feat_mask)
-            nfeat.append(nf)
-            if d is not None:
-                bg[i] = (float(d[0]), float(d[1]))
-            diffs.append(float(np.abs(f.astype(np.int16) - prev).mean()))
-        c, _ = detect(f, valid)
-        trk.step(i, c)
-        prev = f
-    nfr = i + 1 if prev is not None else 0
-    tracks = [m for m in (track_metrics(tr, fps, bg) for tr in trk.finish()) if m]
+    # the central detector must see a target sitting on the reticle: mask redaction/letterbox, and only the
+    # symbol pixels themselves (not the dilated band around them)
+    valid_c = cv2.erode(((redact == 0) & (letter == 0)).astype(np.uint8), np.ones((5, 5), np.uint8))
+    valid_c[cv2.erode(overlay, np.ones((5, 5), np.uint8)) > 0] = 0
+    bg = {}; nfeat = []; diffs = []; sats = []; tracks = []; nfr = 0; i0 = 0; cen = {}
+    for (ws, wl) in wins:
+        trk = Tracker(gate=max(12.0, 120.0 / fps)); prev = None; i = -1
+        for i, f in enumerate(frames(p, fps, H, start=ws, length=wl)):
+            k = i0 + i
+            if prev is not None:
+                d, nf = bg_flow(prev, f, feat_mask)
+                nfeat.append(nf)
+                if d is not None:
+                    bg[k] = (float(d[0]), float(d[1]))
+                diffs.append(float(np.abs(f.astype(np.int16) - prev).mean()))
+            c, _ = detect(f, valid)
+            trk.step(k, c)
+            cb = central(f, valid_c, H)
+            if cb is not None and cb[4] >= 8:
+                cen[k] = cb
+            prev = f
+        for tr in trk.finish():
+            m = track_metrics(tr, fps, bg)
+            if m:
+                m['window_start_s'] = ws; m['t0'] = round(ws + (tr['t'][0] - i0) / fps, 2)
+                tracks.append(m)
+        nfr += i + 1; i0 += i + 1 + 10
     # a "symbol" track: static in the image, same size, and the scene behind it moves -> keep but flag
     for m in tracks:
         m['static_in_image'] = m['pos_span_px'] < 3
     tracks.sort(key=lambda m: -(m['dur_s'] * m['mean_snr']))
     bgv = np.array(list(bg.values())) * fps if bg else np.zeros((0, 2))
+    # central target series: split into runs of consecutive frames, score each run like a track
+    ct = None
+    if cen:
+        ks = sorted(cen); runs = [[ks[0]]]
+        for k in ks[1:]:
+            (runs[-1].append(k) if k - runs[-1][-1] <= 2 else runs.append([k]))
+        ms_ = []
+        for rn in runs:
+            jumps = [np.hypot(cen[b][0] - cen[a][0], cen[b][1] - cen[a][1]) for a, b in zip(rn, rn[1:])]
+            # break a run where the "target" jumps >25 px between samples (a different blob won)
+            seg = [rn[0]]
+            for (a, b), j in zip(zip(rn, rn[1:]), jumps):
+                if j > 25:
+                    ms_.append(seg); seg = [b]
+                else:
+                    seg.append(b)
+            ms_.append(seg)
+        trs = [{'t': s, 'x': [np.array(cen[k][:2]) for k in s], 'a': [cen[k][2] for k in s],
+                'snr': [cen[k][4] for k in s]} for s in ms_]
+        mets = [m for m in (track_metrics(tr, fps, bg) for tr in trs) if m]
+        if mets:
+            tot = sum(m['dur_s'] for m in mets)
+            best = max(mets, key=lambda m: m['dur_s'])
+            ct = {'present_frac': len(cen) / max(nfr, 1), 'n_segments': len(mets), 'seg_dur_total_s': tot,
+                  'longest': best,
+                  'img_speed_med_w': float(np.median([m['img_speed_med'] for m in mets])),
+                  'rel_speed_med_w': float(np.nanmedian([m['rel_speed_med'] for m in mets if m['rel_speed_med'] is not None]))
+                  if any(m['rel_speed_med'] is not None for m in mets) else None,
+                  'acc_p95_max': float(max(m['acc_p95'] for m in mets))}
     # colour saturation from a few frames
-    for j, f in enumerate(frames(p, 0.2, H, color=True)):
-        sats.append(float(cv2.cvtColor(f, cv2.COLOR_BGR2HSV)[..., 1].mean()))
-        if j > 20:
-            break
-    res = {'video': name, **pr, 'frames_sampled': nfr, 'fps_sampled': fps,
+    for q in (0.2, 0.5, 0.8):
+        for f in frames(p, 1, H, color=True, start=round(pr['dur'] * q, 2), length=1.0):
+            sats.append(float(cv2.cvtColor(f, cv2.COLOR_BGR2HSV)[..., 1].mean())); break
+    res = {'video': name, **pr, 'frames_sampled': nfr, 'fps_sampled': fps, 'windows': wins,
            'redaction_area_frac': float(redact.mean()), 'n_redaction_boxes': int(cv2.connectedComponents(redact)[0] - 1),
            'letterbox_frac': float(letter.mean()), 'overlay_frac': float(overlay.mean()), **ms,
            'mean_saturation': float(np.mean(sats)) if sats else None,
            'frame_diff_median': float(np.median(diffs)) if diffs else None,
            'bg_flow_coverage': len(bg) / max(nfr - 1, 1), 'bg_speed_med_px_s': float(np.median(np.hypot(*bgv.T))) if len(bgv) else None,
            'bg_speed_p95_px_s': float(np.percentile(np.hypot(*bgv.T), 95)) if len(bgv) else None,
-           'n_tracks': len(tracks), 'tracks': tracks[:12]}
+           'n_tracks': len(tracks), 'tracks': tracks[:12], 'central_target': ct}
     if out:
         cv2.imwrite(os.path.join(out, 'masks', name + '.png'), np.dstack([redact * 255, overlay * 255, letter * 255]))
     return res
