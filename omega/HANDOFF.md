@@ -15,6 +15,48 @@ seed-averaged values now, but if any figure disagrees, **§1.14 wins.**
 ---
 
 
+## SESSION 7 UPDATE (2026-11-27/28): periodicals expansion and Blue Book, read this first
+
+Branch **`claude/project-thread-4hsngq`** (pushed, no PR). Default environment. What works from
+the cloud container:
+- `archive.org/cors/<item>/<file>` serves any file (djvu.txt, djvu.xml, page_numbers.json), and
+  that includes the Blue Book case items;
+- `advancedsearch.php`;
+- **full-text search** at `archive.org/services/search/beta/page_production/?service_backend=fts&user_query=...&filter_map={"collection":{"project-blue-book":"inc"}}`.
+
+What is blocked: `/download`, web.archive.org and nicap.org. Report:
+`omega/reports/periodicals_expansion_s7.md`.
+
+| item | output | headline |
+|---|---|---|
+| corpus B | `omega/periodicals_expand_fetch.py`, `corpus_summary_s7.json` | +6,416 issues from 422 series (545M chars): FSR, LDLN, AFU *ufonewsletters* incl. 484 UFO Newsclipping Service. A+B = 7,260 issues |
+| dating | `omega/provenance_graph_v2.py` | FSR from masthead anchors (never dropped), Vol/No, interpolation; Winter No 4 = December; AFU from month/season/quarter in the title in 12 languages |
+| 434 provenance, re-run | `evidence_vault/07_PERIODICALS_PRIMARY/provenance_graph_v2.json`, `provenance_pages.json` | machine ROOTED: A strict 43/310, A+B recall 93/310 (null 4.3%) |
+| reading by eye | `omega/periodicals_s7/edge_verdicts.json` | every root read: **76/310 = 24.5% verified** (A alone 40 = 12.9%). Null predicts 13.3 chance roots; reading threw out 13. Verified rate 15% at 1 catalogue, 64% at 6+ |
+| echo targets → Blue Book | `omega/bluebook_echo_trace.py`, `echo_targets_bluebook.json` | Dallas 1965 = two BB cards, one a probable meteor, fused downstream; Galesburg 1967 = full investigation that blames balloons and kites; "small town in Texas" = **Harlingen** (Kelly AFB message, 3 days after). WPAFB 1951 still one book deep (Hall 1964 p.23) |
+| Blue Book as corpus C | `omega/bluebook_corpus_c.py`, `bluebook_corpus_c.json` | 145 events from 1947–69: 12 matches, **9 genuine by eye vs 3.8 chance**; 3 have no bulletin root (Groveton 1968 is BB UNIDENTIFIED). Mirror incomplete, so 9 is a floor |
+
+**Withdrawn from session 3:**
+- "six catalogues citing each other, with nothing underneath", for Dallas, Galesburg and Texas;
+- "untestable by construction", for Texas;
+- "controls 4/4": within 24 months, Kecksburg is 0 of 7,260 issues.
+
+**Corrected from session 5:**
+- TEP is ROOTED. The cause of the miss was coverage, not date format: LDLN 207, 8 months.
+- The 13.9% is the machine rate; the verified headline is now 24.5%.
+
+**Hatch geocodes some cases to the reporting base.** Harlingen is put at Kelly AFB, about 360 km
+away. Audit this before trusting any near-base result built on Hatch coordinates.
+
+**Next:**
+1. Blue Book full-text search for every 1947–69 event.
+2. Regenerate the Phase 1 zero-root 12 (`track3_deep_provenance.json` is not committed) and test
+   them.
+3. NICAP *UFO Investigator* from a mirror other than nicap.org.
+4. A blind second reader on 20 verdicts.
+
+---
+
 ## SESSION 6 UPDATE (2026-11-26) — read this first
 
 Branch **`claude/project-thread-41xagd`**, built on session 5's tip `2c859c0` with

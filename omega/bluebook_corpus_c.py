@@ -201,7 +201,7 @@ BY_EYE = {
     "OMEGA-000720": ("GENUINE", "record card: 9 Feb 68, Groveton, Missouri, UNIDENTIFIED (cows bawling, 100-ft craft)"),
     "OMEGA-003919": ("GENUINE", "record card: 18 May 64, Woodburn/Hubbard, Oregon, square-shaped object"),
     "OMEGA-001805": ("GENUINE", "file covers the 20 May and 20 June 1953 Brush Creek sightings"),
-    "OMEGA-005454": ("GENUINE_DAY", "Blue Book dates it 15 Dec 52 (GMT); the event is the evening of 14 Dec"),
+    "OMEGA-005454": ("GENUINE", "Blue Book letter to a Charlottesville observer about the 14 December sighting by three people at the University of Virginia (OCR poor); the item also bundles a 15 Dec 1952 radar track over Honshu"),
     "OMEGA-018700": ("DATE_CONFLICT", "file 11073 is the 30 October 1966 Southampton photographs; the event is 23 Oct"),
     "OMEGA-017623": ("GENUINE", "Trindade Island photographs; Blue Book conclusion 'Other: Hoax'"),
     "OMEGA-018489": ("WRONG_CASE", "item is the 3 September 1965 Exeter case; this event is 21 October 1965"),

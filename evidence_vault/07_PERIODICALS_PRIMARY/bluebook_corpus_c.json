@@ -2335,8 +2335,8 @@
    "bluebook_items": [
     "1952-12-9170400-CHARLOTTESVILLE-VIRGINIA"
    ],
-   "by_eye": "GENUINE_DAY",
-   "by_eye_note": "Blue Book dates it 15 Dec 52 (GMT); the event is the evening of 14 Dec",
+   "by_eye": "GENUINE",
+   "by_eye_note": "Blue Book letter to a Charlottesville observer about the 14 December sighting by three people at the University of Virginia (OCR poor); the item also bundles a 15 Dec 1952 radar track over Honshu",
    "null_shifts": 4,
    "null_rate": 0.0
   },

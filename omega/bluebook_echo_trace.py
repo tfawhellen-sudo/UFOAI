@@ -221,7 +221,7 @@ TRACES = {
              "'The above sitings were reported to Kelly AFB on 6 Sep 1966 by Mr [name withheld] ... "
              "Harlingen, Texas ... House is located in southwest part of Harlingen, fairly isolated, "
              "nearest neighbor about 400 ft away.' Kelly AFB is the reporting base in San Antonio, about "
-             "380 km from Harlingen, not the location."),
+             "360 km from Harlingen, not the location."),
             ("Kelly AFB message, item E: the 5 September event",
              "HIGH, DRESSED IN FORM FITTING WHITE, ENTER INTO THE DARK BEDROOM, MR. SSUViO IT WAS HIS "
              "SMALL DAUGHTER GOING IN TO TiLK TO HER MOTHER WHO WAS IN THE ROOM WITH HIS SONS.",
@@ -245,7 +245,7 @@ TRACES = {
             "days after the event, from the base the family phoned. Two of the six catalogue rows "
             "already pointed at it (Johnson names Harlingen and cites HUMCAT citing the Blue Book "
             "files). 'A small town in Texas' is Vallee's anonymised 'Texas' carried forward, and "
-            "Hatch's 'near Kelly AFB' turns the reporting base into the location, about 380 km off, "
+            "Hatch's 'near Kelly AFB' turns the reporting base into the location, about 360 km off, "
             "and so tags a house in Harlingen as near a military base. One message also becomes three "
             "catalogued events (6 Aug, 3 Sep, 5 Sep). The sole witness to the 5 Sep figure first "
             "took it for his daughter, a detail Magonia drops; the case closed as insufficient "

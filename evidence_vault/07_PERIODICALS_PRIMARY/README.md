@@ -1,5 +1,31 @@
 # 07 — PERIODICALS PRIMARY · the echo-chamber test, re-grounded
 
+> **Session 7 update (2026-11-28): read this before the session 3 text below.**
+> Full write-up: `omega/reports/periodicals_expansion_s7.md`.
+>
+> - **Corpus:** +6,416 bulletin issues (FSR, LDLN, AFU newsletters), for 7,260 in all.
+> - **Verified roots:** every machine root was read by eye. **76 of 310 testable events
+>   (24.5%)** have a contemporaneous printed root within 24 months. The rate rises from 15% at
+>   one catalogue to 64% at six or more.
+> - **The session 3 conclusion below is withdrawn for three of its four targets.** Dallas 1965,
+>   Galesburg 1967 and the "small town in Texas" (Harlingen) all have Project Blue Book case
+>   files. Wright-Patterson 1951 is still one book deep (Hall 1964 p.23).
+> - **"Controls 4/4" counted mentions at any time.** Within 24 months, Kecksburg is in none of
+>   the 7,260 issues.
+>
+> Files added in session 7:
+>
+> | file | contents |
+> |---|---|
+> | `provenance_graph_v2.json` | the four-cell graph |
+> | `provenance_pages.json` | scan-page link for every edge |
+> | `echo_targets_v2.json` | the echo targets in A+B |
+> | `echo_targets_bluebook.json` | Blue Book quotes with page links |
+> | `bluebook_corpus_c.json` | Blue Book as a third corpus |
+> | `corpus_summary_s7.json` | per-series corpus table |
+>
+> The by-eye verdicts are in `omega/periodicals_s7/edge_verdicts.json`.
+
 **860 contemporaneous issues, 72,057,926 chars, zero fetch failures.**
 MUFON UFO Journal / Skylook 485 (1967–2008) · APRO Bulletin 260 (from Vol 1
 No 1, 1952) · CUFOS International UFO Reporter 115.
