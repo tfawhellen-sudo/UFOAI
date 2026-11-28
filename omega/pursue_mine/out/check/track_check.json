@@ -478,45 +478,5 @@
   "frac_within_3px_of_symbology": 0.86,
   "blob_area_med_px": 1861.0,
   "dur_s": 12.0
- },
- {
-  "kind": "free",
-  "video": "Release_06__DOD_111985855.mp4",
-  "error": "KeyError('dur')"
- },
- {
-  "kind": "free",
-  "video": "Release_06__DOD_111985790.mp4",
-  "error": "KeyError('dur')"
- },
- {
-  "kind": "free",
-  "video": "Release_08__DOD_112158011.mp4",
-  "error": "KeyError('dur')"
- },
- {
-  "kind": "free",
-  "video": "Release_01__DOD_111689083.mp4",
-  "error": "KeyError('dur')"
- },
- {
-  "kind": "free",
-  "video": "Release_02__video_2605_DOD_111719807_DOD_111719807.mp4",
-  "error": "KeyError('dur')"
- },
- {
-  "kind": "free",
-  "video": "Release_02__video_2605_DOD_111720899_DOD_111720899.mp4",
-  "error": "KeyError('dur')"
- },
- {
-  "kind": "free",
-  "video": "Release_02__video_2605_DOD_111720775_DOD_111720775.mp4",
-  "error": "KeyError('dur')"
- },
- {
-  "kind": "free",
-  "video": "Release_02__video_2605_DOD_111719736_DOD_111719736.mp4",
-  "error": "KeyError('dur')"
  }
 ]

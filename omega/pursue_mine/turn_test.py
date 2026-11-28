@@ -22,7 +22,9 @@ for i, f in enumerate(vk.frames(p, fps, H, start=a, length=b - a)):
     t = a + i / fps
     if prev is not None:
         d, _ = vk.bg_flow(prev, f, feat)
-        cum = cum + (d if d is not None else 0)
+        # a contrast/zoom step gives one-frame flow spikes; a real slew is smooth. Drop single-frame jumps > 15 px
+        if d is not None and math.hypot(*d) <= 15:
+            cum = cum + d
     prev = f
     r = np.abs(f.astype(np.float32) - cv2.medianBlur(f, 15).astype(np.float32)); r[valid == 0] = 0
     mad = max(float(np.median(r[valid > 0])) * 1.4826, 1.0)
@@ -61,6 +63,7 @@ for name, X in (('image', P), ('scene_relative', rel), ('scene_shift', C)):
     out[name] = {'speed_px_s_median': float(np.median(sp)), 'speed_px_s_p95': float(np.percentile(sp, 95)),
                  'acc_px_s2_p95': float(np.percentile(np.hypot(*acc.T), 95)), 'acc_px_s2_max': float(np.hypot(*acc.T).max()),
                  'path_span_px': float(np.hypot(*(X.max(0) - X.min(0)))), 'heading_change_1s': turns}
+out['path'] = {'t': [round(float(x), 3) for x in T], 'image_xy': np.round(P, 1).tolist(), 'scene_shift_xy': np.round(C, 1).tolist()}
 json.dump(out, open(outp + '.json', 'w'), indent=1)
 # plot: image path (yellow), scene-relative path (magenta) on the median frame
 fr = None
@@ -73,4 +76,4 @@ for X, col in ((P, (0, 255, 255)), (rel - rel[0] + P[0], (255, 0, 255))):
         cv2.circle(img, tuple(int(v) for v in X[s]), 2, col, -1)
 cv2.putText(img, 'yellow: image path, magenta: relative to scene (dots 1 s apart)', (4, 14), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (255, 255, 255), 1)
 cv2.imwrite(outp + '.jpg', cv2.resize(img, (960, int(960 * H / vk.W))))
-print(json.dumps({k: ({kk: vv for kk, vv in v.items() if kk != 'heading_change_1s'} if isinstance(v, dict) else v) for k, v in out.items()}, indent=1))
+print(json.dumps({k: ({kk: vv for kk, vv in v.items() if kk != 'heading_change_1s'} if isinstance(v, dict) else v) for k, v in out.items() if k != 'path'}, indent=1))

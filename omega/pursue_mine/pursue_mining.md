@@ -1,6 +1,6 @@
 # Mining the PURSUE documents and videos
 
-*Project Omega, Tasks 1.4, 1.5, 3.1, 3.2. Built 2026-11-26/27 on UFOAI branch
+*Project Omega, Tasks 1.4, 1.5, 3.1, 3.2. Built 2026-11-26 to 28 on UFOAI branch
 `claude/project-thread-5v31nv` (from session 6 tip `a33885b`). Code: `omega/pursue_mine/`.
 Nothing here tries to recover redacted content. Redactions are counted and measured, never filled in.*
 
@@ -35,6 +35,18 @@ Nothing here tries to recover redacted content. Redactions are counted and measu
 6. **The tracking noise floor alone can fake multi-g "manoeuvres".** On real PURSUE frames, a
    straight-line synthetic target shows a 90th-percentile false peak of 55 px/s². At 10 km and a 1°
    field of view, that is about 15 m/s², or 1.5 g, from jitter alone.
+7. **No clip shows a manoeuvre beyond a sensor artefact or an ordinary object.** 32 pod-locked tracks
+   beat the 90°-turn noise level. By eye, they trace to symbology (12), moving redaction boxes (4), scene
+   texture or glare (7), and centroid wander on real objects (9, three of them ships or boats). The one
+   reported manoeuvre that could be tested, PR34's "multiple 90-degree turns", is a single 175° reversal at
+   a mean 78–86°/s while the view holds still. At the observer's estimated, unranged 80 mph, that is 5–6 g
+   on a 25 m radius, which agile small drones match. At bird speeds it is under 2 g.
+8. **The government's own clip descriptions point to ordinary readings.** All 28 Release 01 clips are now
+   linked to their official descriptions. Their mission reports name PR19 a "possible missile" and PR21 a
+   "probable SU-27/35", and record glare for PR31–33. PR28 and PR29 get the same wording, a bright head with
+   a "vertically linear trailing mass suspended below", which fits a balloon with a payload. PR38's
+   "eight-pointed star" matches the diffraction pattern of a saturated point light. The descriptions of
+   PR26, PR27, PR42 and PR49 put erratic motion and size changes down to the sensor.
 
 ## 1. What exists
 
@@ -221,14 +233,18 @@ These are release gaps. They show where to aim FOIA, not what is being hidden.
 
 | class | clips | duration | what it is |
 |---|---|---|---|
-| ISR pod video with redaction boxes | 99 | 231 min | MQ-9-style EO/IR; boxes cover a median 10.0% of the frame, max 37.2% |
-| audio-only graphic | 10 | 370 min | NASA logo plus a moving waveform; most of the release's run time |
-| colour visible | 16 | 40 min | handheld and fixed cameras |
-| dark night | 3 | 6 min | night handheld |
-| other | 23 | 54 min | film with reticle (Release 05), grey IR without boxes, slides |
+| ISR pod video with redaction boxes | 100 | 232 min | MQ-9-style EO/IR; boxes cover a median 10.0% of the frame, max 37.2% |
+| audio-only graphic | 16 | 488 min | NASA logo plus a moving waveform; most of the release's run time |
+| colour visible | 16 | 40 min | night, dusk and day video from hand-held and fixed cameras (4 are grey IR with coloured symbology) |
+| dark night | 3 | 6 min | night hand-held (1 is a grey HUD clip, 111830080) |
+| other | 17 | 32 min | film with reticle (Release 05), grey IR without boxes, small inset images |
 
-(Counts from the first-pass run on 151 clips; the 3.2 GB Release 03 clip DOD_111764796 finished
-downloading later and is in the re-run.)
+(All 152 clips, 798 minutes, checked by eye against an automatic rule. The rule filed 6 NASA audio
+graphics under "other" (111721698, 111721711, 111721737, 111721747, 111721755, 111764959) and one ISR clip
+with a white surround (111720731) under "audio"; the table is corrected. The statistics in 4.5 use the
+automatic classes (99 ISR clips). To bound compute, the 60 clips longer than 150 s were analysed in three
+40-second windows, at 5%, 45% and 85% of their length. So the motion analysis and the YOLO scan cover
+118 of the 231 ISR minutes (51%). The rest of each long clip is unexamined, not clean.)
 
 Every MP4 is one H.264 stream plus one AAC stream. Their `creation_time` stamps fall one or two days
 before each release (2026-05-07/08 for Release 01, through 2026-11-18 for the three Release 08 clips),
@@ -297,25 +313,197 @@ video has to clear that floor and state its FOV and range.
 
 ### 4.5 Per-clip kinematics
 
-*Being re-run with a corrected background-flow estimator (the first pass compared frames 0.1 s apart,
-which aliases fast backgrounds such as GoFast's ocean). This section is filled in when the run
-finishes.*
+Method (`video_kinematics.py`, all 152 clips at 10 fps and 640 px wide, long clips windowed as in 4.1):
+mask the redaction boxes, letterbox and static symbology; measure the scene's motion with LK feature
+flow; find the blob nearest the reticle (the pod's target) in every frame; link the other residual blobs
+into tracks (Hungarian matching, 12 px/step gate); take velocity and acceleration from a Savitzky–Golay
+fit. Every number is in image units.
+
+**The pods mostly stare or lock on.** Across the 99 ISR clips, the scene moves at a median 0.0014
+frame-widths per second; 74 clips stay under 0.05 FW/s and the 90th percentile is 0.15. A central target
+is found in 97 clips (not in 111688809 or 111830147). 83 are pod-locked: the target is present in at least
+half the frames and moves under 0.02 FW/s in the image. In a locked clip the target's image motion is the
+pod's tracking error, and the object's own motion shows up as the scene sliding behind it:
+
+| locked clips | n | what it means |
+|---|---|---|
+| scene still | 53 | the target holds still against the ground or sea behind it (to 0.005 FW/s) |
+| scene streams past | 23 | the target moves against its background, or sits well in front of a distant background while the platform moves (parallax: GoFast's ocean streams at 0.85 FW/s past a slow object) |
+| no reference | 7 | sky or featureless sea, so there is nothing to measure against |
+
+The clip numbers for each group are in Appendix A, and contact sheets are in `check/locked_*.jpg`.
+
+**Every acceleration peak traced to an artefact or an ordinary object.** The 4.4 reference levels are
+55 px/s² (the false peak on a straight path) and 123 px/s² (the peak recovered from an instant 90° turn). Of the 97 central tracks, 50 exceed 55 and 32 (each at
+least 2 s long) exceed 123. On the 95th-percentile acceleration, which ignores single-frame spikes, 43
+exceed the straight-path level and 24 the turn level. Peak size does not grow with track length (log–log
+r = 0.04), so the peaks are discrete events, not the tail of long records. The floor is beaten so often
+for two reasons. The injected target was a 1.5-px point, while the real central blobs have a median area of
+75 px² and change shape (median area CV 0.22), so their centroids wander. And the pod's own tracking
+corrections are in the image motion.
+
+All 32 tracks over the turn level were re-traced (`track_check.py` reproduces each recorded peak exactly)
+and the peak frame was inspected by eye (`check/track_check_1.jpg`, `_2.jpg`):
+
+| cause | n | clips |
+|---|---|---|
+| burned-in symbology the mask missed (numerals, brackets, markers) | 12 | 111689142, 111985821, 111720899, 111719730, 111830041, 111688825, 111720827, 111830034, 111985835, 111887426, 111720698, 111887413 |
+| a redaction box that moves (its edge read as a blob) | 4 | 111985798, 111985790, 111720775, 111720700 |
+| scene texture or glare | 7 | 111720693, 111719850, 111719852, 111887390, 111719833, 111830133, 111720752 |
+| a real object, peak from centroid wander or tracking jitter | 9 | ships 111689044 and 111720696; boat with a wake 111719709; hot object with a hooked tail inside track brackets 111719809; six-spiked saturating point source 111830027; object in a jittering track box 111720765; small bright dots 111985772 and 111830015; faint glow 111719799 |
+
+None of the 32 shows an object leaving its path. Next test for the 9 real objects: look for a step in the
+scene flow behind the target at the peak time. A real manoeuvre by a locked target moves the background;
+a centroid wobble does not.
+
+**Free tracks.** 221 tracks in 76 clips move at least 60 px over at least 3 s and are not fixed in the
+image. The top 8 (by duration × SNR) were re-traced and inspected (`check/free_check_1.jpg`):
+
+- 111985855: a night point light in a hand-held colour clip. A real light, not identified.
+- 112158011, 111719807, 111719736: a boxed-H marker, symbology pinned to a ground point, arcing across the
+  frame as the platform orbits.
+- 111720899: a cyan box marker (symbology).
+- 111985790, 111720775: redaction boxes that move.
+- 111689083 (PR41): a faint blob wandering near the centre. The official text says the sensor pans to keep
+  it centred, so the wander is tracking error.
+
+**Recall against the government's own descriptions.** war.gov published a description of every Release 01
+clip (the manifest is mirrored in the archive.org item `pursue-uap-release-01-2026-05-08`). All 28 R01
+clips were linked to their PR numbers by duration (`out/check/r01_link.json`). Six descriptions say an
+object crosses the frame, and the free tracker found none of them cleanly (`check/recall_r01.jpg`):
+
+| PR | clip | official description | result |
+|---|---|---|---|
+| PR19 | 111688723 | "possible missile"; contrast moving left to right across the bottom third at 2 s | uncertain: three tracks follow a bright streak there, but they move with the scene, which streams past, so it may be ground |
+| PR22 | 111688775 | object moving right to left across the top-right quarter at 5 s | untestable: that quarter is mostly under redaction boxes |
+| PR23 | 111688809 | bottom left to top right, gone by about 6 s | missed: visible by eye, but urban clutter outranks it |
+| PR37 | 111689044 | enters bottom left at 6 s, exits top left by 8 s | missed: visible by eye, but it crosses faster than the tracker can start a track (over 120 px/s) |
+| PR39 | 111689057 | faint, right edge to bottom centre at 3–5 s | untestable: the path runs along the right-hand redaction box |
+| PR43 | 111689759 | "small, barely distinguishable", left to right in 2 s | untestable at 640 px: it can't be told from ground clutter by eye either |
+
+This repeats the 4.4 lesson: a "no track" result on a PURSUE clip says nothing about whether an object was
+there.
+
+**PR34, "multiple 90-degree turns" at 80 mph, tested.** The paired mission report, D33, gives the
+observer's fields: manoeuvrability "Sharp 90 degree turns", velocity "80 MPH" with accuracy "Estimated",
+description "seemingly circular, too small to make out details", observer assessment "Benign", under
+intelligent control "NO". The range and altitude fields are blank. The clip (111689011, 2 min 57 s) was
+tracked frame by frame at 30 fps from 4 to 20 s (`turn_test.py`, `turn_summary.py`, `scene_check.py`; `check/pr34_turns.jpg`).
+
+- **The view holds still from 5 to 19 s.** Two independent measures agree. LK feature flow drifts 7 px in
+  total. Phase correlation of high-passed frames finds under 2 px/s, and its correlation falls from 0.3–0.45
+  at 0.5 s to a floor of 0.13–0.17 at 2–10 s, all at zero shift. So the sea texture itself holds still, not
+  only the sensor's fixed pattern. The official text's "as the sensor pans to track it" does not fit this
+  stretch: the back-and-forth is the object's own motion across a held view.
+- **What the object does.** It crosses right at 100–120 px/s, slows near the right side, reverses through
+  175° between 11.1 and 12.9 s, and comes back left at about 120 px/s. In the image this is one U-turn (two
+  90° turns back to back), not separate right-angle corners. After 14.7 s the track stalls and hops between
+  nearby blobs, so any later turn is not measured.
+- **Turn rate, which the image does fix.** The heading swings through the reversal at a mean 78–86°/s
+  (a full 2.1–2.3 s for 180°). For a full reversal that mean is the same at any viewing angle.
+- **g-load, which needs a speed the image can't give.** a = v × turn rate. At D33's estimated 80 mph
+  (35.8 m/s) it is 4.9–6.0 g by both the mean-rate method and the apex method, on a turn radius near 25 m.
+  At 40 mph it is about 2.6 g, and at 25 mph (a fast bird) about 1.6 g.
+
+So the reported turn is real, and its rate is now measured. Whether it is remarkable rests entirely on an
+unranged speed estimate. Even at 80 mph, 5–6 g on a 25 m radius is within what agile small drones do.
+
+**Bottom line for 4.5.** Across the 99 ISR clips, nothing in the measurable image motion needs more than a
+sensor artefact or an ordinary object to explain it. That is a statement about what survives the redaction
+and the stripped telemetry. It is not a statement about what the objects were.
 
 ### 4.6 Known-object check (YOLO)
 
-*Running: stock YOLOv8n (COCO classes) on frames at 0.5 fps. COCO has airplane, bird, kite and boat,
-but no balloon, drone or lantern class, and it was trained on daylight colour photos, not IR. A hit is
-a lead to look at, not an identification. Filled in when the run finishes.*
+Method (`yolo_scan.py`): stock YOLOv8n with COCO classes, at 0.5 fps over the same windows, confidence
+0.35 and up; 5,629 frames from 152 clips. COCO has airplane, bird, kite and boat, but no balloon, drone or
+lantern class, and it was trained on daylight colour photographs, not IR. A hit is a lead to look at, not
+an identification.
+
+Raw detections: kite 915 (in 50 clips), airplane 235 (48), clock 190 (7), traffic light 91 (14), boat 41
+(9), person 41 (11). "Kite" and "clock" are the detector naming reticles and round symbology.
+
+Leads: the best airplane, boat, bird, kite or sports-ball hit per clip at confidence 0.55 or more, which
+gives 45 clips. Each was rendered and checked by eye (`check/yolo_leads_1.jpg` to `_4.jpg`; labels in
+`out/check/byeye_labels.json`):
+
+| by eye | n | clips |
+|---|---|---|
+| reticle or symbology | 21 | 111689051, 111720861, 111720883, 111719813, 111720856, 111720827, 111887413, 111830147, 111720809, 111689167, 111985821, 111830133, 111689082, 111719799, 111830015, 111720830, 111720775, 111689090, 111719852, 111719739, 111985822 |
+| small object at or near the reticle, too small to identify | 7 | 111688954, 111719835, 111719741, 111719800, 111689022, 111985772, 111719752 |
+| ship or boat | 6 | 111689115, 111720696, 111887426, 111689057, 111689044, 111719718 |
+| NASA audio graphic | 5 | 111721737, 111764902, 111721758, 111764796, 111721755 |
+| aircraft-like silhouette | 2 | 111689133 (PR46), 111830065 |
+| point light | 2 | 111764189, 111764159 |
+| cloud or tree | 2 | 111830007, 111720857 |
+
+Read against the official Release 01 descriptions (crops in `check/strips_r01_official.jpg`):
+
+- **PR46** (111689133), "a football-shaped body with three radial projections: one oriented vertically,
+  and two oriented downward at a 45-degree angle". The frame shows a bright elongated body with
+  projections, and YOLO's top class there is airplane (0.81). A fuselage with a fin and two wings, seen
+  obliquely, fits that wording.
+- **PR28** (111688954, Greece, January 2024; "diamond-shaped", 434 knots, SWIR only) and **PR29**
+  (111688964, UAE, June 2024; "a vertical pole or bar attached to the bottom", possibly a reflection). The
+  official video text uses the same phrase for both, "an inverted teardrop with a vertically linear
+  trailing mass suspended below", and the crops show exactly that: a small bright head with a straight
+  tail hanging below. A balloon with a payload or tether line is the obvious conventional candidate.
+  PR28's 434 knots can't be checked without range.
+- **PR38** (111689051), "an eight-pointed star with arms of alternating length". That is how a saturated
+  point source looks through optics with support struts (diffraction spikes). The six-spiked source in
+  111830027 is the same effect. The shape says "bright and small", not "star-shaped object".
+- **PR31–PR33** (111688970, 111688997, 111689005). Their mission report (D32) itself records a
+  "light/glare halo effect" at the top of the feed, and the crops show a coloured smudge at the top edge
+  for under a second. Glare is the report's own explanation.
+- **PR19** ("possible missile") and **PR21** ("probable SU-27/35") are named as conventional objects by
+  their own mission reports.
+- **PR37 and PR39**: the boat hits are the ship at the reticle (PR37) and ships in the harbour (PR39), not
+  the crossing objects the descriptions are about.
+- **PR47** (111689142), "three distinct areas of contrast" that "maintain a fixed position and orientation
+  relative to one another". Not measured here (see section 5).
+- The official texts also put erratic image motion down to the sensor: PR26 ("the sensor pans… causing the
+  area of contrast to pass through the center"), PR27 ("the sensor motion causes the area of contrast to
+  move erratically"), PR42 ("the sensor pans erratically"), and PR49 (zoom cycling makes the objects
+  "appear to rapidly increase and decrease in size").
+
+**Bottom line for 4.6.** No lead is an object the detector or the eye can't place in an ordinary class,
+except the 7 small objects, which are too small at this resolution to place at all. Next test for those
+7: an IR detector trained on drones, birds and balloons, run on the same crops.
 
 ## 5. What would change these results
 
-- **The telemetry.** A FOIA request for the KLV/MISB metadata streams, or at minimum each clip's
-  sensor FOV and slant-range series, turns every ISR clip into a GoFast-style solvable case. This is
-  the highest-value request in the whole video set.
+- **The telemetry.** The KLV/MISB metadata streams, or at least each clip's sensor FOV and slant-range
+  series, would turn every ISR clip into a GoFast-style solvable case. No public copy carries them (every
+  MP4 has one video and one audio stream, 4.1). This is the single biggest gap in the video set.
+- **A range for PR34.** D33's 80 mph is an estimate, and its range and altitude fields are blank. A range
+  turns the measured 78–86°/s into a measured g-load. Without one, the next test uses the locked phase
+  (60–121 s, blue reticle): the turns then show as steps in the scene flow behind the reticle, which can be
+  measured now with `turn_test.py`.
+- **Release 02–08 manifests.** Only Release 01's official per-clip descriptions are in a copy reachable from
+  here. Tried: archive.org search and the metadata of every PURSUE index item (`pursue-release-01-index`,
+  `pursue-disclosure`, `pursue-release-02`, `pursue-release-02-video`; none holds an R02–R08 manifest);
+  war.gov (403); thephenomenonfiles.com, which publishes the descriptions (403); web.archive.org and its CDX
+  API (403 here, although the archive.org availability API lists snapshots of war.gov/UFO/ dated 2026-11-24
+  and of the Phenomenon Files index); Common Crawl (blocked); and the file listings inside the `uap052226`
+  zips and the 3.8 GB `trump-ufo-uap-files-war-gov-2026-full-archive` zip (both redirect to an archive.org
+  storage host this environment does not reach). PR numbers for later releases can still be matched by
+  duration through `alterum-nlo-pursue-video` (96 of 152 clips match uniquely), but without the
+  descriptions. Next: fetch the 2026-11-24 war.gov/UFO/ snapshot from a network that allows
+  web.archive.org, then run the recall test on Releases 02–08.
+- **Tracker fixes.** A two-frame start gate of about 40 px/step (so objects up to about 400 px/s can start
+  a track), and an injection floor measured with 75-px blobs that change shape, not 1.5-px points. Then
+  rerun the over-floor census.
+- **Full-length coverage.** 113 of the 231 ISR minutes (49%) were not examined. A full pass is about 5 hours
+  of compute.
+- **PR47 geometry.** Measure the three blobs' separations and angles frame by frame. If they stay rigid
+  while the view zooms and rotates, it is one object with three hot spots.
+- **PR46 silhouette.** Compare the outline with aircraft silhouettes at a matching aspect.
+- **PR19 streak.** Compare the streak's velocity with the scene flow right around it. A match means ground.
+- **The 9 real-object peaks** (scene-flow step test, 4.5) and **the 7 small YOLO objects** (an IR
+  drone/bird/balloon detector, 4.6).
 - **D172 read in full.** It holds every remote-viewing codename in the corpus.
 - **The two Denver 100-series FBI files** (100-DE-26505, 100-DE-18221 Serial 844), the most isolated
   documents in the corpus.
-- **NRO and NSA FOIA** for the 1970–1999 gap.
+- **NRO and NSA records** for the 1970–1999 gap.
 
 ## 6. Files and reproduction
 
@@ -331,6 +519,34 @@ On UFOAI branch `claude/project-thread-5v31nv`, `omega/pursue_mine/`:
 | `video_kinematics.py` | redaction area, background flow, target tracks | `video_kinematics.jsonl` |
 | `baselines.py` | synthetic injection, GoFast, degeneracy table | `baselines.json` |
 | `yolo_scan.py` | COCO detector over sampled frames | `yolo_scan.jsonl` |
+| `kin_summary.py` | census rule, lock state, floor exceedances, free tracks | `kin_summary.json` |
+| `track_check.py` | re-traces the over-floor central tracks and the top free tracks, renders them | `check/track_check.json`, `check/free_check.json` |
+| `yolo_leads.py` | best YOLO lead per clip, rendered | `check/yolo_leads.json` |
+| `thumbs.py`, `census_sheet.py` | contact sheets by lock state and by content class | (images) |
+| `lead_strips.py`, `recall_strips.py`, `motion_trail.py` | crops 1 s apart, recall frames, motion trails | (images) |
+| `turn_test.py`, `turn_summary.py`, `scene_check.py` | PR34 object-versus-scene track, reversal rate and g-load, phase-correlation check that the view holds still | `check/pr34_turns.json`, `check/pr34_turn_summary.json` |
+
+Also in `out/check/`: `r01_link.json` (Release 01 clips matched to official descriptions),
+`war_gov_manifest_release01.csv` (the manifest as mirrored on archive.org), and `byeye_labels.json` (every
+by-eye call in 4.5 and 4.6). The images are not in git (the repo ignores `*.jpg`). They are in
+`/mnt/project-files/omega/pursue_mining/check/`.
 
 Videos are fetched with `https://archive.org/cors/pursue-uap-videos-2026/<release>/<file>`. The
 mirror ignores byte ranges, so an interrupted download restarts from zero.
+
+## Appendix A. ISR clip lists (automatic classes, 99 clips)
+
+- **Locked, scene still (53):** 111688775, 111688954, 111688970, 111688997, 111689005, 111689011,
+  111689030, 111689057, 111689082, 111689083, 111689115, 111689123, 111689133, 111689167, 111689168,
+  111689759, 111719723, 111719730, 111719739, 111719746, 111719795, 111719807, 111719809, 111719813,
+  111719823, 111719835, 111719850, 111719852, 111720698, 111720720, 111720775, 111720822, 111720830,
+  111720843, 111720856, 111720857, 111720858, 111720861, 111720883, 111720899, 111830007, 111830028,
+  111830034, 111830041, 111830133, 111830143, 111830201, 111887419, 111887426, 111985772, 111985782,
+  111985822, 112157906.
+- **Locked, scene streams past (23):** 111688723, 111688762, 111688825, 111689022, 111689090, 111719709,
+  111719736, 111719752, 111719804, 111719847, 111720696, 111720765, 111720809, 111720827, 111720884,
+  111830004, 111830020, 111830027, 111830030, 111985818, 111985820, 111985832, 111985835.
+- **Locked, no reference (7):** 111688816, 111689142, 111719799, 111830012, 111830015, 112158011, 112158018.
+- **Central target, not locked (14):** 111720752, 111689044, 111887413, 111720700, 111689051, 111720693,
+  111887390, 111985790, 111985821, 111720890, 111720886, 111985798, 111719828, 111719833.
+- **No central target (2):** 111688809, 111830147.
