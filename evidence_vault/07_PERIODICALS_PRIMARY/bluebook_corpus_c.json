@@ -1,0 +1,3438 @@
+{
+ "method": "Corpus C pilot: does an event have a Project Blue Book case file? (session 7)\n\nThe bulletins are one primary layer under the catalogues. The Air Force's case\nfiles are another, and for 1947-1969 they are the layer most catalogue rows\nultimately cite (\"ATIC\", \"BB #\", Berliner's Unknowns). archive.org mirrors the\nfiles as one item per case, identifier YYYY-MM-<NARA id>-<Place>, collection\nproject-blue-book. This asks, for every testable event dated 1947-1969, whether\nan item exists whose place matches one of the event's place tokens, filed in the\nevent's month or the month either side (cases are filed under the first\nsighting: the 5 Sep 1966 Harlingen event is filed under 1966-08).\n\nMatching is metadata only: lower-cased letters of a place token (4+ letters)\nfound inside the item's place string. The tokens are the event's provenance\ntokens plus the town part of its first location string in\nevidence_vault/03_RETAINED_SAMPLES/priority_434.csv; that table's lat/lon also\nmarks which events are in the United States (Blue Book's home ground; it took\nforeign reports too, but few). It is not read by eye. A place with many files\n(Dayton, San Antonio) will match by chance, so the same match is repeated with\nthe month window shifted by -36, -24, +24 and +36 months (\"same place, wrong\nyear\"), and the mean of those four is that event's chance rate.",
+ "summary": {
+  "all_1947_1969": {
+   "events": 145,
+   "with_bluebook_match": 12,
+   "verified_by_eye": 9,
+   "verified_without_bulletin_root": [
+    "OMEGA-000720",
+    "OMEGA-005454",
+    "OMEGA-017623"
+   ],
+   "unread_matches": [],
+   "chance_matches_expected": 3.8,
+   "events_with_null": 145,
+   "crosstab": {
+    "bulletin root / Blue Book file": 7,
+    "bulletin root / no Blue Book file": 19,
+    "no bulletin root / no Blue Book file": 114,
+    "no bulletin root / Blue Book file": 5
+   }
+  },
+  "us_1947_1969": {
+   "events": 57,
+   "with_bluebook_match": 11,
+   "verified_by_eye": 8,
+   "verified_without_bulletin_root": [
+    "OMEGA-000720",
+    "OMEGA-005454"
+   ],
+   "unread_matches": [],
+   "chance_matches_expected": 1.8,
+   "events_with_null": 57,
+   "crosstab": {
+    "bulletin root / Blue Book file": 7,
+    "bulletin root / no Blue Book file": 6,
+    "no bulletin root / no Blue Book file": 40,
+    "no bulletin root / Blue Book file": 4
+   }
+  },
+  "months_queried": 235,
+  "items_seen": 9624
+ },
+ "rows": [
+  {
+   "event_id": "OMEGA-000074",
+   "date": "1964-04-24",
+   "named_case": "Socorro / Zamora",
+   "tokens": [
+    "Socorro"
+   ],
+   "location": "Socorro, New Mexico",
+   "us": true,
+   "state": "newmexico",
+   "match_keys": [
+    "socorro"
+   ],
+   "n_catalogs": 9,
+   "a_strict": "ROOTED",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [
+    "1964-04-6977589-Socorro-NewMexico-8766-",
+    "1964-04-8694587-Socorro-NewMexico"
+   ],
+   "by_eye": "GENUINE",
+   "by_eye_note": "Socorro, New Mexico, April 1964 (Zamora); item titles match, OCR of the first item is blank",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000230",
+   "date": "1961-04-18",
+   "named_case": "",
+   "tokens": [
+    "Eagle River"
+   ],
+   "location": "Eagle River, Wisconsin",
+   "us": true,
+   "state": "wisconsin",
+   "match_keys": [
+    "eagleriver"
+   ],
+   "n_catalogs": 7,
+   "a_strict": "ROOTED",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [
+    "1961-04-6976819-EagleRiver-Wisconsin-7372-",
+    "1961-04-8678617-EagleRiver-Wisconsin"
+   ],
+   "by_eye": "GENUINE",
+   "by_eye_note": "Eagle River, Wisconsin, April 1961; item titles match, OCR of the first item is blank",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000474",
+   "date": "1968-07-31",
+   "named_case": "",
+   "tokens": [
+    "La Plaine des Cafres"
+   ],
+   "location": "La Plaine des Cafres",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "laplainedescafres"
+   ],
+   "n_catalogs": 6,
+   "a_strict": "ABSENT",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 2,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000075",
+   "date": "1965-08-19",
+   "named_case": "",
+   "tokens": [
+    "Cherry Creek"
+   ],
+   "location": "Cherry Creek, New York",
+   "us": true,
+   "state": "newyork",
+   "match_keys": [
+    "cherrycreek"
+   ],
+   "n_catalogs": 8,
+   "a_strict": "ROOTED",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [
+    "1965-08-9369612-CherryCreek-NewYork"
+   ],
+   "by_eye": "GENUINE",
+   "by_eye_note": "record card: 19 August 65, Cherry Creek, New York",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000013",
+   "date": "1957-10-15",
+   "named_case": "",
+   "tokens": [
+    "Sao Francisco de Sales"
+   ],
+   "location": "BRAZIL, Sao Francisco de Sales (Minas Gerais)",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "saofranciscodesales"
+   ],
+   "n_catalogs": 9,
+   "a_strict": "LATE_ONLY",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000138",
+   "date": "1967-05-20",
+   "named_case": "",
+   "tokens": [
+    "Falcon Lake"
+   ],
+   "location": "Falcon Lake, Manitoba",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "falconlake"
+   ],
+   "n_catalogs": 8,
+   "a_strict": "ROOTED",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 3,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000046",
+   "date": "1967-12-03",
+   "named_case": "",
+   "tokens": [
+    "Ashland"
+   ],
+   "location": "Ashland, Nebraska",
+   "us": true,
+   "state": "nebraska",
+   "match_keys": [
+    "ashland"
+   ],
+   "n_catalogs": 9,
+   "a_strict": "LATE_ONLY",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 2,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000130",
+   "date": "1964-04-24",
+   "named_case": "",
+   "tokens": [
+    "Newark Valley"
+   ],
+   "location": "USA, Newark Valley (New York)",
+   "us": true,
+   "state": "newyork",
+   "match_keys": [
+    "newarkvalley"
+   ],
+   "n_catalogs": 8,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000227",
+   "date": "1957-07-30",
+   "named_case": "",
+   "tokens": [
+    "Galt"
+   ],
+   "location": "Galt, Ontario, Canada",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "galt"
+   ],
+   "n_catalogs": 7,
+   "a_strict": "ROOTED",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000822",
+   "date": "1953-07-01",
+   "named_case": "",
+   "tokens": [
+    "Villares del Saz"
+   ],
+   "location": "SPAIN, Villares del Saz (Cuenca)",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "villaresdelsaz"
+   ],
+   "n_catalogs": 5,
+   "a_strict": "LATE_ONLY",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000132",
+   "date": "1964-12-21",
+   "named_case": "",
+   "tokens": [
+    "Fishersville"
+   ],
+   "location": "US Highway 250",
+   "us": true,
+   "state": null,
+   "match_keys": [
+    "fishersville"
+   ],
+   "n_catalogs": 7,
+   "a_strict": "ABSENT",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-002435",
+   "date": "1957-11-06",
+   "named_case": "",
+   "tokens": [
+    "Dante"
+   ],
+   "location": "Dante, Knoxville, Tennessee",
+   "us": true,
+   "state": "tennessee",
+   "match_keys": [
+    "dante",
+    "knoxville"
+   ],
+   "n_catalogs": 3,
+   "a_strict": "ABSENT",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [
+    "1957-11-6782648-SOfKnoxville-Tennessee"
+   ],
+   "by_eye": "WRONG_CASE",
+   "by_eye_note": "item is 12 November 1957, south of Knoxville; the Dante event is 6 November",
+   "null_shifts": 4,
+   "null_rate": 0.5
+  },
+  {
+   "event_id": "OMEGA-000234",
+   "date": "1965-03-15",
+   "named_case": "",
+   "tokens": [
+    "Everglades"
+   ],
+   "location": "Everglades",
+   "us": true,
+   "state": null,
+   "match_keys": [
+    "everglades"
+   ],
+   "n_catalogs": 6,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000236",
+   "date": "1965-07-01",
+   "named_case": "Valensole / Masse",
+   "tokens": [
+    "Valensole"
+   ],
+   "location": "FRANCE, Valensole (Basses-Alpes)",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "valensole"
+   ],
+   "n_catalogs": 7,
+   "a_strict": "ROOTED",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000836",
+   "date": "1954-10-04",
+   "named_case": "",
+   "tokens": [
+    "Poncey-sur-l’Ignon"
+   ],
+   "location": "Poncey-sur-l’Ignon, Côte-d’Or, France",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "ctedor",
+    "ponceysurlignon"
+   ],
+   "n_catalogs": 5,
+   "a_strict": "ABSENT",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000459",
+   "date": "1966-04-23",
+   "named_case": "",
+   "tokens": [
+    "Dorchester"
+   ],
+   "location": "Dorchester, Massachusetts",
+   "us": true,
+   "state": "massachusetts",
+   "match_keys": [
+    "dorchester"
+   ],
+   "n_catalogs": 5,
+   "a_strict": "ABSENT",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.25
+  },
+  {
+   "event_id": "OMEGA-001520",
+   "date": "1963-07-16",
+   "named_case": "",
+   "tokens": [
+    "Charlton"
+   ],
+   "location": "Charlton, Wiltshire, England",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "charlton",
+    "wiltshire"
+   ],
+   "n_catalogs": 4,
+   "a_strict": "ROOTED",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000885",
+   "date": "1963-10-12",
+   "named_case": "",
+   "tokens": [
+    "Monte Maize and Isla Verde"
+   ],
+   "location": "ARGENTINA, between Monte Maize and Isla Verde",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "islaverde",
+    "montemaize"
+   ],
+   "n_catalogs": 5,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000753",
+   "date": "1957-11-13",
+   "named_case": "",
+   "tokens": [
+    "State Hospital at Crownsville"
+   ],
+   "location": "State Hospital at Crownsville, Maryland",
+   "us": true,
+   "state": "maryland",
+   "match_keys": [
+    "statehospitalatcrownsville"
+   ],
+   "n_catalogs": 5,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-005877",
+   "date": "1959-02-21",
+   "named_case": "",
+   "tokens": [
+    "Gdynia"
+   ],
+   "location": "POLAND, Gdynia",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "gdynia",
+    "poland"
+   ],
+   "n_catalogs": 2,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-002393",
+   "date": "1954-12-15",
+   "named_case": "",
+   "tokens": [
+    "Campo Grande"
+   ],
+   "location": "Campo Grande, Mato Grosso do Sul, Brazil",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "campogrande",
+    "matogrossodosul"
+   ],
+   "n_catalogs": 3,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-001513",
+   "date": "1962-05-12",
+   "named_case": "",
+   "tokens": [
+    "Bahia Blanca"
+   ],
+   "location": "Bahia Blanca",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "bahiablanca"
+   ],
+   "n_catalogs": 4,
+   "a_strict": "ROOTED",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000043",
+   "date": "1954-10-15",
+   "named_case": "",
+   "tokens": [
+    "Boaria"
+   ],
+   "location": "ITALY, Boaria (Rovigo)",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "boaria"
+   ],
+   "n_catalogs": 5,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-001113",
+   "date": "1960-05-19",
+   "named_case": "",
+   "tokens": [
+    "Ekuk"
+   ],
+   "location": "Ekuk, Alaska",
+   "us": true,
+   "state": "alaska",
+   "match_keys": [
+    "ekuk"
+   ],
+   "n_catalogs": 4,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-001477",
+   "date": "1957-09-10",
+   "named_case": "",
+   "tokens": [
+    "Ubatuba"
+   ],
+   "location": "Ubatuba, Brazil",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "ubatuba"
+   ],
+   "n_catalogs": 4,
+   "a_strict": "LATE_ONLY",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000045",
+   "date": "1961-09-19",
+   "named_case": "",
+   "tokens": [
+    "Portsmouth"
+   ],
+   "location": "Portsmouth, New Hampshire",
+   "us": true,
+   "state": "newhampshire",
+   "match_keys": [
+    "portsmouth"
+   ],
+   "n_catalogs": 9,
+   "a_strict": "ROOTED",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000063",
+   "date": "1967-11-06",
+   "named_case": "",
+   "tokens": [
+    "Avon - Shopley"
+   ],
+   "location": "ENGLAND, Avon - Shopley (Hampshire)",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "avonshopley"
+   ],
+   "n_catalogs": 7,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 3,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000232",
+   "date": "1964-07-16",
+   "named_case": "",
+   "tokens": [
+    "Conklin"
+   ],
+   "location": "Conklin, New York",
+   "us": true,
+   "state": "newyork",
+   "match_keys": [
+    "conklin"
+   ],
+   "n_catalogs": 7,
+   "a_strict": "LATE_ONLY",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-001039",
+   "date": "1961-04-28",
+   "named_case": "",
+   "tokens": [
+    "Korb-Ozéro"
+   ],
+   "location": "USSR, Korb-Ozéro (Karelia)",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "korbozro",
+    "ussr"
+   ],
+   "n_catalogs": 5,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.25
+  },
+  {
+   "event_id": "OMEGA-000853",
+   "date": "1957-05-10",
+   "named_case": "",
+   "tokens": [
+    "Ayette"
+   ],
+   "location": "FRANCE, Ayette (Pas de Calais)",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "ayette"
+   ],
+   "n_catalogs": 5,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-004495",
+   "date": "1959-11-02",
+   "named_case": "",
+   "tokens": [
+    "Evora"
+   ],
+   "location": "Evora, Portugal",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "evora"
+   ],
+   "n_catalogs": 2,
+   "a_strict": "LATE_ONLY",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000470",
+   "date": "1967-08-03",
+   "named_case": "",
+   "tokens": [
+    "Caracas"
+   ],
+   "location": "Caracas, Venezuela",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "caracas"
+   ],
+   "n_catalogs": 6,
+   "a_strict": "ROOTED",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 3,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000846",
+   "date": "1954-11-28",
+   "named_case": "",
+   "tokens": [
+    "Petare"
+   ],
+   "location": "VENEZUELA, Petare, Caracas",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "caracas",
+    "petare"
+   ],
+   "n_catalogs": 5,
+   "a_strict": "ROOTED",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000929",
+   "date": "1967-08-29",
+   "named_case": "",
+   "tokens": [
+    "Cussac"
+   ],
+   "location": "FRANCE, Cussac (Cantal)",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "cussac"
+   ],
+   "n_catalogs": 5,
+   "a_strict": "LATE_ONLY",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 3,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000899",
+   "date": "1966-03-20",
+   "named_case": "",
+   "tokens": [
+    "Dexter Township"
+   ],
+   "location": "Dexter Township, Michigan",
+   "us": true,
+   "state": "michigan",
+   "match_keys": [
+    "dextertownship"
+   ],
+   "n_catalogs": 5,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-002939",
+   "date": "1954-10-13",
+   "named_case": "",
+   "tokens": [
+    "Graulhet"
+   ],
+   "location": "FRANCE, Graulhet (Tarn)",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "graulhet"
+   ],
+   "n_catalogs": 3,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000253",
+   "date": "1968-08-27",
+   "named_case": "",
+   "tokens": [
+    "Lins"
+   ],
+   "location": "BRAZIL, Lins",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "lins"
+   ],
+   "n_catalogs": 6,
+   "a_strict": "ABSENT",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 2,
+   "null_rate": 0.5
+  },
+  {
+   "event_id": "OMEGA-001418",
+   "date": "1954-10-14",
+   "named_case": "",
+   "tokens": [
+    "Meral"
+   ],
+   "location": "Meral, Mayenne, France",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "mayenne",
+    "meral"
+   ],
+   "n_catalogs": 4,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000881",
+   "date": "1962-09-15",
+   "named_case": "",
+   "tokens": [
+    "Oradell"
+   ],
+   "location": "Oradell, New Jersey",
+   "us": true,
+   "state": "newjersey",
+   "match_keys": [
+    "oradell"
+   ],
+   "n_catalogs": 5,
+   "a_strict": "ROOTED",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [
+    "1962-09-8724072-Oradell-NewJersey"
+   ],
+   "by_eye": "GENUINE",
+   "by_eye_note": "'Sighting (Oradell, N.J., 15 Sep 62)'; Blue Book evaluated it as birds",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000843",
+   "date": "1954-11-04",
+   "named_case": "",
+   "tokens": [
+    "BRASIL"
+   ],
+   "location": "BRASIL, near Pontal",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "pontal"
+   ],
+   "n_catalogs": 5,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000894",
+   "date": "1965-09-10",
+   "named_case": "",
+   "tokens": [
+    "Sao Joao"
+   ],
+   "location": "BRAZIL, Sao Joao (Pernambouc)",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "saojoao"
+   ],
+   "n_catalogs": 5,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-002981",
+   "date": "1955-07-22",
+   "named_case": "",
+   "tokens": [
+    "Cincinnati"
+   ],
+   "location": "USA, Cincinnati (Ohio)",
+   "us": true,
+   "state": "ohio",
+   "match_keys": [
+    "cincinnati"
+   ],
+   "n_catalogs": 3,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.75
+  },
+  {
+   "event_id": "OMEGA-000924",
+   "date": "1967-06-18",
+   "named_case": "",
+   "tokens": [
+    "Clearwater Bay on Shoal Lake"
+   ],
+   "location": "Clearwater Bay on Shoal Lake, Ontario",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "clearwaterbayonshoallake"
+   ],
+   "n_catalogs": 3,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 3,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-002531",
+   "date": "1967-09-11",
+   "named_case": "",
+   "tokens": [
+    "Douglas Point Nuclear Generating Station"
+   ],
+   "location": "Douglas Point Nuclear Generating Station",
+   "us": true,
+   "state": null,
+   "match_keys": [
+    "douglaspointnucleargeneratingstation"
+   ],
+   "n_catalogs": 3,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 3,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-001524",
+   "date": "1963-10-31",
+   "named_case": "",
+   "tokens": [
+    "Iguape"
+   ],
+   "location": "Iguape, São Paulo, Brazil",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "iguape",
+    "sopaulo"
+   ],
+   "n_catalogs": 4,
+   "a_strict": "ROOTED",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018632",
+   "date": "1966-08-00",
+   "named_case": "",
+   "tokens": [
+    "POTES"
+   ],
+   "location": "POTES, SPAIN",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "potes"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018905",
+   "date": "1967-07-20",
+   "named_case": "",
+   "tokens": [
+    "GUERNICA"
+   ],
+   "location": "GUERNICA, ARG",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "guernica"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 3,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-003052",
+   "date": "1963-12-16",
+   "named_case": "",
+   "tokens": [
+    "Sauce Viejo"
+   ],
+   "location": "ARGENTINA, Sauce Viejo",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "sauceviejo"
+   ],
+   "n_catalogs": 3,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-004492",
+   "date": "1959-08-00",
+   "named_case": "",
+   "tokens": [
+    "Skiatook"
+   ],
+   "location": "Skiatook, Oklahoma",
+   "us": true,
+   "state": "oklahoma",
+   "match_keys": [
+    "skiatook"
+   ],
+   "n_catalogs": 2,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000720",
+   "date": "1968-02-09",
+   "named_case": "",
+   "tokens": [
+    "Groveton"
+   ],
+   "location": "USA, Groveton, Missouri",
+   "us": true,
+   "state": "missouri",
+   "match_keys": [
+    "groveton"
+   ],
+   "n_catalogs": 5,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [
+    "1968-02-6889892-Groveton-Missouri"
+   ],
+   "by_eye": "GENUINE",
+   "by_eye_note": "record card: 9 Feb 68, Groveton, Missouri, UNIDENTIFIED (cows bawling, 100-ft craft)",
+   "null_shifts": 2,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000917",
+   "date": "1967-02-14",
+   "named_case": "",
+   "tokens": [
+    "Miller County"
+   ],
+   "location": "Miller County, Missouri",
+   "us": true,
+   "state": "missouri",
+   "match_keys": [
+    "millercounty"
+   ],
+   "n_catalogs": 5,
+   "a_strict": "LATE_ONLY",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 3,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018897",
+   "date": "1967-07-13",
+   "named_case": "",
+   "tokens": [
+    "MAUMEE"
+   ],
+   "location": "MAUMEE, OH",
+   "us": true,
+   "state": "ohio",
+   "match_keys": [
+    "maumee"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ROOTED",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 3,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-019535",
+   "date": "1969-03-23",
+   "named_case": "",
+   "tokens": [
+    "MARSHALL"
+   ],
+   "location": "NEAR MARSHALL, MI",
+   "us": true,
+   "state": "michigan",
+   "match_keys": [
+    "marshall"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 2,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000916",
+   "date": "1967-02-05",
+   "named_case": "",
+   "tokens": [
+    "Hilliard"
+   ],
+   "location": "Hilliard, Ohio",
+   "us": true,
+   "state": "ohio",
+   "match_keys": [
+    "hilliard"
+   ],
+   "n_catalogs": 5,
+   "a_strict": "ABSENT",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 3,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000908",
+   "date": "1966-09-17",
+   "named_case": "",
+   "tokens": [
+    "Crane Beach"
+   ],
+   "location": "Crane Beach, Ipswich, Massachusetts",
+   "us": true,
+   "state": "massachusetts",
+   "match_keys": [
+    "cranebeach",
+    "ipswich"
+   ],
+   "n_catalogs": 5,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-001464",
+   "date": "1956-09-07",
+   "named_case": "",
+   "tokens": [
+    "The Loup"
+   ],
+   "location": "The Loup (near Moneymore), County Derry, Northern Ireland",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "countyderry",
+    "northernireland",
+    "theloup"
+   ],
+   "n_catalogs": 4,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-004437",
+   "date": "1957-02-15",
+   "named_case": "",
+   "tokens": [
+    "Wardle"
+   ],
+   "location": "Wardle, Lancashire, England",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "lancashire",
+    "wardle"
+   ],
+   "n_catalogs": 2,
+   "a_strict": "ABSENT",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-004529",
+   "date": "1962-06-25",
+   "named_case": "",
+   "tokens": [
+    "7466 East 18th Street"
+   ],
+   "location": "7466 East 18th Street, Tucson, Arizona",
+   "us": true,
+   "state": "arizona",
+   "match_keys": [
+    "tucson"
+   ],
+   "n_catalogs": 2,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-001493",
+   "date": "1957-12-30",
+   "named_case": "",
+   "tokens": [
+    "Schooley’s Mountain"
+   ],
+   "location": "Schooley’s Mountain, New Jersey",
+   "us": true,
+   "state": "newjersey",
+   "match_keys": [
+    "schooleysmountain"
+   ],
+   "n_catalogs": 4,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018140",
+   "date": "1963-05-00",
+   "named_case": "",
+   "tokens": [
+    "ADELAIDE"
+   ],
+   "location": "100MI NORTH / ADELAIDE, SA",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "adelaide"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-001603",
+   "date": "1968-07-30",
+   "named_case": "",
+   "tokens": [
+    "Claremont"
+   ],
+   "location": "Claremont, New Hampshire",
+   "us": true,
+   "state": "newhampshire",
+   "match_keys": [
+    "claremont"
+   ],
+   "n_catalogs": 4,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 2,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000062",
+   "date": "1954-09-10",
+   "named_case": "",
+   "tokens": [
+    "Quarouble"
+   ],
+   "location": "FRANCE, Quarouble",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "quarouble"
+   ],
+   "n_catalogs": 6,
+   "a_strict": "LATE_ONLY",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018268",
+   "date": "1964-08-22",
+   "named_case": "",
+   "tokens": [
+    "LAKE KALLAVESI"
+   ],
+   "location": "LAKE KALLAVESI, FINL",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "finl",
+    "lakekallavesi"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.25
+  },
+  {
+   "event_id": "OMEGA-003919",
+   "date": "1964-05-18",
+   "named_case": "",
+   "tokens": [
+    "HUBBARD"
+   ],
+   "location": "HUBBARD, OR",
+   "us": true,
+   "state": "oregon",
+   "match_keys": [
+    "hubbard"
+   ],
+   "n_catalogs": 2,
+   "a_strict": "LATE_ONLY",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [
+    "1964-05-8705997-Woodburn-Hubbard-Oregon"
+   ],
+   "by_eye": "GENUINE",
+   "by_eye_note": "record card: 18 May 64, Woodburn/Hubbard, Oregon, square-shaped object",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000441",
+   "date": "1957-10-25",
+   "named_case": "",
+   "tokens": [
+    "Petropolis"
+   ],
+   "location": "BRAZIL, Petropolis",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "petropolis"
+   ],
+   "n_catalogs": 6,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000226",
+   "date": "1954-12-19",
+   "named_case": "",
+   "tokens": [
+    "Valencia"
+   ],
+   "location": "VENEZUELA, Valencia",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "valencia"
+   ],
+   "n_catalogs": 5,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000820",
+   "date": "1953-05-20",
+   "named_case": "",
+   "tokens": [
+    "Jordan and Marble Creeks in Plumas National Forest"
+   ],
+   "location": "Jordan and Marble Creeks in Plumas National Forest, northern California",
+   "us": true,
+   "state": "california",
+   "match_keys": [
+    "jordan",
+    "marblecreeksinplumasnationalforest",
+    "northerncalifornia"
+   ],
+   "n_catalogs": 5,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-000448",
+   "date": "1962-10-28",
+   "named_case": "",
+   "tokens": [
+    "Salisbury and Elizabeth"
+   ],
+   "location": "AUSTRALIA, between Salisbury and Elizabeth",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "elizabeth",
+    "salisbury"
+   ],
+   "n_catalogs": 5,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-004313",
+   "date": "1954-02-01",
+   "named_case": "",
+   "tokens": [
+    "La Puente"
+   ],
+   "location": "La Puente, California",
+   "us": true,
+   "state": "california",
+   "match_keys": [
+    "lapuente"
+   ],
+   "n_catalogs": 2,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-017197",
+   "date": "1956-10-14",
+   "named_case": "",
+   "tokens": [
+    "VADDO"
+   ],
+   "location": "VADDO, SWD",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "vaddo"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018659",
+   "date": "1966-09-03",
+   "named_case": "",
+   "tokens": [
+    "PICHER"
+   ],
+   "location": "EAST / PICHER, OK = \"SPOOKSTOWN\"",
+   "us": true,
+   "state": "oklahoma",
+   "match_keys": [
+    "okspookstown",
+    "picher"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-001875",
+   "date": "1966-03-20",
+   "named_case": "",
+   "tokens": [
+    "Exeter"
+   ],
+   "location": "Exeter, NH",
+   "us": true,
+   "state": "newhampshire",
+   "match_keys": [
+    "exeter"
+   ],
+   "n_catalogs": 4,
+   "a_strict": "LATE_ONLY",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-017443",
+   "date": "1957-10-10",
+   "named_case": "",
+   "tokens": [
+    "SILVER CITY"
+   ],
+   "location": "SILVER CITY, NM",
+   "us": true,
+   "state": "newmexico",
+   "match_keys": [
+    "silvercity"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-010813",
+   "date": "1954-10-19",
+   "named_case": "",
+   "tokens": [
+    "ST. AVOLD"
+   ],
+   "location": "NEAR ST. AVOLD, FR",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "stavold"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-016126",
+   "date": "1954-03-00",
+   "named_case": "",
+   "tokens": [
+    "SANTA MARIA"
+   ],
+   "location": "SANTA MARIA, BRZ",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "santamaria"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-017379",
+   "date": "1957-08-05",
+   "named_case": "",
+   "tokens": [
+    "TOLAR GRANDE TO/FROM/BETWEEN CAIPE"
+   ],
+   "location": "TOLAR GRANDE TO/FROM/BETWEEN CAIPE, ARG",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "caipe",
+    "from",
+    "tolargrandeto"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-017629",
+   "date": "1958-02-00",
+   "named_case": "",
+   "tokens": [
+    "EAGLE POINT"
+   ],
+   "location": "EAGLE POINT, OR",
+   "us": true,
+   "state": "oregon",
+   "match_keys": [
+    "eaglepoint"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018836",
+   "date": "1967-04-14",
+   "named_case": "",
+   "tokens": [
+    "HICKSVILLE"
+   ],
+   "location": "HICKSVILLE, LI, NY",
+   "us": true,
+   "state": "newyork",
+   "match_keys": [
+    "hicksville"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 3,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018871",
+   "date": "1967-06-05",
+   "named_case": "",
+   "tokens": [
+    "PT. PLEASANT"
+   ],
+   "location": "SR 2 / PT. PLEASANT, WV",
+   "us": true,
+   "state": "westvirginia",
+   "match_keys": [
+    "ptpleasant"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 3,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-002546",
+   "date": "1968-07-02",
+   "named_case": "",
+   "tokens": [
+    "Wooler"
+   ],
+   "location": "Wooler, Ontario",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "wooler"
+   ],
+   "n_catalogs": 3,
+   "a_strict": "LATE_ONLY",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 2,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-004398",
+   "date": "1954-10-14",
+   "named_case": "",
+   "tokens": [
+    "Saint-Germain-du-Bois"
+   ],
+   "location": "Saint-Germain-du-Bois, France",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "saintgermaindubois"
+   ],
+   "n_catalogs": 2,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018336",
+   "date": "1965-06-28",
+   "named_case": "",
+   "tokens": [
+    "DELLROY"
+   ],
+   "location": "DELLROY, OH",
+   "us": true,
+   "state": "ohio",
+   "match_keys": [
+    "dellroy"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018524",
+   "date": "1966-01-16",
+   "named_case": "",
+   "tokens": [
+    "MT. SUNAPEE"
+   ],
+   "location": "MT. SUNAPEE, NH",
+   "us": true,
+   "state": "newhampshire",
+   "match_keys": [
+    "mtsunapee"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018559",
+   "date": "1966-03-30",
+   "named_case": "",
+   "tokens": [
+    "NAPEAGUE BEACH"
+   ],
+   "location": "NAPEAGUE BEACH, LI, NY",
+   "us": true,
+   "state": "newyork",
+   "match_keys": [
+    "napeaguebeach"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018881",
+   "date": "1967-06-24",
+   "named_case": "",
+   "tokens": [
+    "BOVINGDON"
+   ],
+   "location": "BOVINGDON, HERTFS",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "bovingdon",
+    "hertfs"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 3,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018946",
+   "date": "1967-09-09",
+   "named_case": "",
+   "tokens": [
+    "ALAMOSA"
+   ],
+   "location": "20 MI NORTHEAST / ALAMOSA, CO",
+   "us": true,
+   "state": "colorado",
+   "match_keys": [
+    "alamosa"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ROOTED",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 3,
+   "null_rate": 0.3333333333333333
+  },
+  {
+   "event_id": "OMEGA-018993",
+   "date": "1967-10-13",
+   "named_case": "",
+   "tokens": [
+    "LAITKROH AND DYMPEP"
+   ],
+   "location": "LAITKROH AND DYMPEP, INDIA",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "dympep",
+    "laitkroh"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 3,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-001805",
+   "date": "1953-06-20",
+   "named_case": "",
+   "tokens": [
+    "Brush Creek"
+   ],
+   "location": "USA, Brush Creek (California)",
+   "us": true,
+   "state": "california",
+   "match_keys": [
+    "brushcreek"
+   ],
+   "n_catalogs": 4,
+   "a_strict": "ABSENT",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [
+    "1953-05-6384924-BrushCreek-California"
+   ],
+   "by_eye": "GENUINE",
+   "by_eye_note": "file covers the 20 May and 20 June 1953 Brush Creek sightings",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-002549",
+   "date": "1968-07-28",
+   "named_case": "",
+   "tokens": [
+    "Upton"
+   ],
+   "location": "Upton, Quebec",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "upton"
+   ],
+   "n_catalogs": 3,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 2,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-002553",
+   "date": "1969-04-20",
+   "named_case": "",
+   "tokens": [
+    "Harwood Island"
+   ],
+   "location": "Harwood Island, New South Wales",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "harwoodisland",
+    "newsouthwales"
+   ],
+   "n_catalogs": 3,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 2,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-003061",
+   "date": "1965-04-23",
+   "named_case": "",
+   "tokens": [
+    "Rivesville"
+   ],
+   "location": "Rivesville, West Virginia",
+   "us": true,
+   "state": "westvirginia",
+   "match_keys": [
+    "rivesville"
+   ],
+   "n_catalogs": 3,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-017448",
+   "date": "1957-10-17",
+   "named_case": "",
+   "tokens": [
+    "FATIMA"
+   ],
+   "location": "FATIMA, PORTUGAL",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "fatima"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-004414",
+   "date": "1955-10-27",
+   "named_case": "",
+   "tokens": [
+    "Whitsett Elementary School"
+   ],
+   "location": "Whitsett Elementary School, North Carolina",
+   "us": true,
+   "state": "northcarolina",
+   "match_keys": [
+    "whitsettelementaryschool"
+   ],
+   "n_catalogs": 2,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-004336",
+   "date": "1954-10-11",
+   "named_case": "",
+   "tokens": [
+    "Moncourt"
+   ],
+   "location": "FRANCE, Moncourt (not Doncourt) (Moselle)",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "moncourt"
+   ],
+   "n_catalogs": 2,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-004401",
+   "date": "1954-11-28",
+   "named_case": "",
+   "tokens": [
+    "Palmarito"
+   ],
+   "location": "Palmarito",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "palmarito"
+   ],
+   "n_catalogs": 2,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-005502",
+   "date": "1953-11-28",
+   "named_case": "",
+   "tokens": [
+    "Guapore \"Los Patos"
+   ],
+   "location": "ARGENTINA, Guapore \"Los Patos\"",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "guaporelospatos"
+   ],
+   "n_catalogs": 2,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-006295",
+   "date": "1968-04-00",
+   "named_case": "",
+   "tokens": [
+    "Tossa de Mar"
+   ],
+   "location": "SPAIN, Tossa de Mar (Gerona)",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "tossademar"
+   ],
+   "n_catalogs": 2,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 2,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-005454",
+   "date": "1952-12-14",
+   "named_case": "",
+   "tokens": [
+    "CHARLOTTESVILLE"
+   ],
+   "location": "CHARLOTTESVILLE, VA",
+   "us": true,
+   "state": "virginia",
+   "match_keys": [
+    "charlottesville"
+   ],
+   "n_catalogs": 2,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [
+    "1952-12-9170400-CHARLOTTESVILLE-VIRGINIA"
+   ],
+   "by_eye": "GENUINE_DAY",
+   "by_eye_note": "Blue Book dates it 15 Dec 52 (GMT); the event is the evening of 14 Dec",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-006247",
+   "date": "1967-08-04",
+   "named_case": "",
+   "tokens": [
+    "Philpot"
+   ],
+   "location": "Philpot, KY",
+   "us": true,
+   "state": "kentucky",
+   "match_keys": [
+    "philpot"
+   ],
+   "n_catalogs": 2,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 3,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-015881",
+   "date": "1952-12-25",
+   "named_case": "",
+   "tokens": [
+    "PAARL"
+   ],
+   "location": "NORTHEAST / PAARL, RSA",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "paarl"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-016264",
+   "date": "1954-08-00",
+   "named_case": "",
+   "tokens": [
+    "LA BASSE-GORCE"
+   ],
+   "location": "WEST / LA BASSE-GORCE, FR",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "labassegorce"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-016375",
+   "date": "1954-10-01",
+   "named_case": "",
+   "tokens": [
+    "BOURGNEUF"
+   ],
+   "location": "BOURGNEUF, FR",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "bourgneuf"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-016659",
+   "date": "1954-11-20",
+   "named_case": "",
+   "tokens": [
+    "BLAISON"
+   ],
+   "location": "BLAISON, FR",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "blaison"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-017718",
+   "date": "1958-10-00",
+   "named_case": "",
+   "tokens": [
+    "BASCARA"
+   ],
+   "location": "BASCARA, SP",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "bascara"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018091",
+   "date": "1962-08-19",
+   "named_case": "",
+   "tokens": [
+    "DIAMANTINA"
+   ],
+   "location": "DIAMANTINA, BRZ",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "diamantina"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": true,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018173",
+   "date": "1963-08-21",
+   "named_case": "",
+   "tokens": [
+    "SKJERVOY"
+   ],
+   "location": "SKJERVOY, NORWAY",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "skjervoy"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018220",
+   "date": "1964-04-14",
+   "named_case": "",
+   "tokens": [
+    "MAGALIA"
+   ],
+   "location": "NEAR MAGALIA, CA",
+   "us": true,
+   "state": "california",
+   "match_keys": [
+    "magalia"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018247",
+   "date": "1964-07-08",
+   "named_case": "",
+   "tokens": [
+    "SENTOUS"
+   ],
+   "location": "SENTOUS, FR",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "sentous"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018340",
+   "date": "1965-07-00",
+   "named_case": "",
+   "tokens": [
+    "HAZELTON"
+   ],
+   "location": "70 MI NORTH / HAZELTON, BC",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "hazelton"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018594",
+   "date": "1966-05-11",
+   "named_case": "",
+   "tokens": [
+    "STENNIS TEST CENTER"
+   ],
+   "location": "STENNIS TEST CENTER, MS",
+   "us": true,
+   "state": "mississippi",
+   "match_keys": [
+    "stennistestcenter"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018700",
+   "date": "1966-10-23",
+   "named_case": "",
+   "tokens": [
+    "SOUTHAMPTON"
+   ],
+   "location": "SOUTHAMPTON, LI, NY",
+   "us": true,
+   "state": "newyork",
+   "match_keys": [
+    "southampton"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": false,
+   "bluebook_items": [
+    "1966-10-6978958-Southampton-NewYork-11073-"
+   ],
+   "by_eye": "DATE_CONFLICT",
+   "by_eye_note": "file 11073 is the 30 October 1966 Southampton photographs; the event is 23 Oct",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018967",
+   "date": "1967-09-25",
+   "named_case": "",
+   "tokens": [
+    "SAN FELIU DE CODINAS"
+   ],
+   "location": "SAN FELIU DE CODINAS, SP",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "sanfeliudecodinas"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 3,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-019149",
+   "date": "1968-04-28",
+   "named_case": "",
+   "tokens": [
+    "SELAH AND YAKIMA"
+   ],
+   "location": "SELAH AND YAKIMA, WA",
+   "us": true,
+   "state": "washington",
+   "match_keys": [
+    "selah",
+    "yakima"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 2,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-019187",
+   "date": "1968-06-24",
+   "named_case": "",
+   "tokens": [
+    "ATACAMA DESERT"
+   ],
+   "location": "ATACAMA DESERT, CHL",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "atacamadesert"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 2,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-019485",
+   "date": "1969-01-31",
+   "named_case": "",
+   "tokens": [
+    "OVALLE"
+   ],
+   "location": "OVALLE, CHILE",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "ovalle"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 2,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-019489",
+   "date": "1969-02-00",
+   "named_case": "",
+   "tokens": [
+    "NUBLE"
+   ],
+   "location": "NUBLE, CHL",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "nuble"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 2,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-001809",
+   "date": "1954-03-16",
+   "named_case": "",
+   "tokens": [
+    "SANTA MARIA"
+   ],
+   "location": "SANTA MARIA, BRZ",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "santamaria"
+   ],
+   "n_catalogs": 3,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-001817",
+   "date": "1954-09-30",
+   "named_case": "",
+   "tokens": [
+    "Brest"
+   ],
+   "location": "FRANCE, Brest, at sea",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "atsea",
+    "brest"
+   ],
+   "n_catalogs": 4,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.25
+  },
+  {
+   "event_id": "OMEGA-002356",
+   "date": "1954-10-04",
+   "named_case": "",
+   "tokens": [
+    "Saint Perdoux"
+   ],
+   "location": "FRANCE, Saint Perdoux",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "saintperdoux"
+   ],
+   "n_catalogs": 3,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-003057",
+   "date": "1964-06-02",
+   "named_case": "",
+   "tokens": [
+    "Leam Lane"
+   ],
+   "location": "Leam Lane, England",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "leamlane"
+   ],
+   "n_catalogs": 3,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-004333",
+   "date": "1954-10-00",
+   "named_case": "",
+   "tokens": [
+    "Villeneuve sur Lot"
+   ],
+   "location": "FRANCE, Villeneuve sur Lot",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "villeneuvesurlot"
+   ],
+   "n_catalogs": 2,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-005790",
+   "date": "1957-09-00",
+   "named_case": "",
+   "tokens": [
+    "Campinas"
+   ],
+   "location": "Campinas, Brazil",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "campinas"
+   ],
+   "n_catalogs": 2,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-006095",
+   "date": "1965-09-27",
+   "named_case": "",
+   "tokens": [
+    "Fredonia"
+   ],
+   "location": "Fredonia, New York",
+   "us": true,
+   "state": "newyork",
+   "match_keys": [
+    "fredonia"
+   ],
+   "n_catalogs": 2,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-016266",
+   "date": "1954-08-00",
+   "named_case": "",
+   "tokens": [
+    "COUDES"
+   ],
+   "location": "COUDES, FR",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "coudes"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-016415",
+   "date": "1954-10-03",
+   "named_case": "",
+   "tokens": [
+    "LIEVIN AND ABLAIN"
+   ],
+   "location": "LIEVIN AND ABLAIN, PDC, FR",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "ablain",
+    "lievin"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-016450",
+   "date": "1954-10-07",
+   "named_case": "",
+   "tokens": [
+    "JONZAC"
+   ],
+   "location": "JONZAC, FR",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "jonzac"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-016464",
+   "date": "1954-10-09",
+   "named_case": "",
+   "tokens": [
+    "YAOUNDE"
+   ],
+   "location": "YAOUNDE, CAMEROON",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "cameroon",
+    "yaounde"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-016622",
+   "date": "1954-11-03",
+   "named_case": "",
+   "tokens": [
+    "MONTEBOUNO"
+   ],
+   "location": "MONTEBOUNO, ITL",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "montebouno"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-016646",
+   "date": "1954-11-11",
+   "named_case": "",
+   "tokens": [
+    "ORTONOVO"
+   ],
+   "location": "ISOLA / ORTONOVO, ITL",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "isola",
+    "ortonovo"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-016808",
+   "date": "1955-07-02",
+   "named_case": "",
+   "tokens": [
+    "STOCKTON"
+   ],
+   "location": "SOUTH / STOCKTON, GA",
+   "us": true,
+   "state": "georgia",
+   "match_keys": [
+    "stockton"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "LATE_ONLY",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-017148",
+   "date": "1956-09-00",
+   "named_case": "",
+   "tokens": [
+    "CABO FRIO"
+   ],
+   "location": "CABO FRIO, BRZ",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "cabofrio"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-017344",
+   "date": "1957-07-00",
+   "named_case": "",
+   "tokens": [
+    "LEIGHTON BUZZARD"
+   ],
+   "location": "LEIGHTON BUZZARD, ENGL",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "engl",
+    "leightonbuzzard"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.75
+  },
+  {
+   "event_id": "OMEGA-017469",
+   "date": "1957-11-02",
+   "named_case": "",
+   "tokens": [
+    "MARALINGA"
+   ],
+   "location": "MARALINGA, SOUTH AUSTR",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "maralinga",
+    "southaustr"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-017620",
+   "date": "1958-01-00",
+   "named_case": "",
+   "tokens": [
+    "DEPEW"
+   ],
+   "location": "DEPEW, NY",
+   "us": true,
+   "state": "newyork",
+   "match_keys": [
+    "depew"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-017623",
+   "date": "1958-01-06",
+   "named_case": "",
+   "tokens": [
+    "TRINIDADE I"
+   ],
+   "location": "TRINIDADE I, BRZ",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "trinidadei"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [
+    "1958-01-6957752-Trinidade-Island"
+   ],
+   "by_eye": "GENUINE",
+   "by_eye_note": "Trindade Island photographs; Blue Book conclusion 'Other: Hoax'",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-017639",
+   "date": "1958-03-11",
+   "named_case": "",
+   "tokens": [
+    "JOSE IGNACIO"
+   ],
+   "location": "JOSE IGNACIO, URUG",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "joseignacio"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-017699",
+   "date": "1958-08-23",
+   "named_case": "",
+   "tokens": [
+    "PEEKSKILL"
+   ],
+   "location": "NEAR PEEKSKILL, NY",
+   "us": true,
+   "state": "newyork",
+   "match_keys": [
+    "peekskill"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-017946",
+   "date": "1960-08-00",
+   "named_case": "",
+   "tokens": [
+    "NANJING"
+   ],
+   "location": "NANJING, CH",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "nanjing"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018319",
+   "date": "1965-04-14",
+   "named_case": "",
+   "tokens": [
+    "MCLEOD HILL"
+   ],
+   "location": "MCLEOD HILL, NB",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "mcleodhill"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018489",
+   "date": "1965-10-21",
+   "named_case": "",
+   "tokens": [
+    "EXETER"
+   ],
+   "location": "EXETER, NH",
+   "us": true,
+   "state": "newhampshire",
+   "match_keys": [
+    "exeter"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "LATE_ONLY",
+   "ab_recall": "ROOTED",
+   "bulletin_root_verified": false,
+   "bluebook_items": [
+    "1965-09-9373271-Exeter-NewHampshire"
+   ],
+   "by_eye": "WRONG_CASE",
+   "by_eye_note": "item is the 3 September 1965 Exeter case; this event is 21 October 1965",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018680",
+   "date": "1966-10-00",
+   "named_case": "",
+   "tokens": [
+    "LINCOLN"
+   ],
+   "location": "LINCOLN, ME",
+   "us": true,
+   "state": "maine",
+   "match_keys": [
+    "lincoln"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 4,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018827",
+   "date": "1967-04-01",
+   "named_case": "",
+   "tokens": [
+    "SJAELLENS ODDE"
+   ],
+   "location": "SJAELLENS ODDE, DK",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "sjaellensodde"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 3,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018832",
+   "date": "1967-04-05",
+   "named_case": "",
+   "tokens": [
+    "LOS PADRES FOREST"
+   ],
+   "location": "LOS PADRES FOREST, CA",
+   "us": true,
+   "state": "california",
+   "match_keys": [
+    "lospadresforest"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 3,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018874",
+   "date": "1967-06-10",
+   "named_case": "",
+   "tokens": [
+    "ORMOND BEACH"
+   ],
+   "location": "ORMOND BEACH, FL",
+   "us": true,
+   "state": "florida",
+   "match_keys": [
+    "ormondbeach"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "LATE_ONLY",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 3,
+   "null_rate": 0.0
+  },
+  {
+   "event_id": "OMEGA-018986",
+   "date": "1967-10-11",
+   "named_case": "",
+   "tokens": [
+    "OBEREHRENDINGEN"
+   ],
+   "location": "OBEREHRENDINGEN, SWZ",
+   "us": false,
+   "state": null,
+   "match_keys": [
+    "oberehrendingen"
+   ],
+   "n_catalogs": 1,
+   "a_strict": "ABSENT",
+   "ab_recall": "ABSENT",
+   "bulletin_root_verified": false,
+   "bluebook_items": [],
+   "by_eye": null,
+   "by_eye_note": "",
+   "null_shifts": 3,
+   "null_rate": 0.0
+  }
+ ]
+}

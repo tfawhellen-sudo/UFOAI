@@ -180,11 +180,11 @@
  },
  "OMEGA-003919": {
   "verdict": "GENUINE",
-  "note": "18/5/1964 Hubbard, Oregon: Mike Bizon, 10, silver object in wheat field",
-  "upstream": "",
+  "note": "NJAAP Bulletin Jul 1964 (Vol 2 No 4): 18 May 1964 shortly after 7:30 a.m., Michael Bizon, 10, Hubbard, Oregon, square bright metal object on legs in the family wheat field (run 6 re-dated BUFORA Journal 1/1 later, so this issue is now the earliest)",
+  "upstream": "reporter Dana Lothian (press)",
   "cell": "A+B|recall",
   "kind": [
-   "none"
+   "press"
   ]
  },
  "OMEGA-003238": {
@@ -357,8 +357,8 @@
  },
  "OMEGA-020443": {
   "verdict": "GENUINE",
-  "note": "Gosselin family, Outreau, 10 Sep 1973 20:45, red sphere",
-  "upstream": "LDLN investigators (M. Monnerie)",
+  "note": "Ouranos NS 9 (Q4 1973): Hanocq family, Outreau, 10 Sep 1973 c.21:15, red-orange ball with 4-5 'wings', investigated 27 Sep 1973; LDLN 133 (Mar 1974) has the Gosselin family, 20:45, same night",
+  "upstream": "C.F.R.U. de Lille investigator (F. De Vetter)",
   "cell": "A+B|recall",
   "kind": [
    "investigator"

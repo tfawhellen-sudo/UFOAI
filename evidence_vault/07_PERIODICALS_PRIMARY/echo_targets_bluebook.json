@@ -1,0 +1,329 @@
+{
+ "method": "Trace session 3's four echo-chamber targets past the bulletins, into the\nProject Blue Book case files mirrored on archive.org (session 7).\n\nSession 3 called these four events \"six catalogues citing each other, with\nnothing underneath\", and called the Texas one \"untestable by construction\".\nThe bulletins (corpus A + B) still give them no contemporaneous root, so the\nnext layer down is the Air Force's own files. archive.org holds the Blue Book\ncase files as one item per case (collection project-blue-book, identifiers\nYYYY-MM-<NARA id>-<Place>), with OCR. Two routes find a case:\n\n  1. metadata: identifier prefix YYYY-MM plus the place in the title;\n  2. full text: archive.org's full-text backend (`service_backend=fts` on\n     /services/search/beta/page_production/), filtered to project-blue-book.\n     This is how the Texas case was found: it is filed under August 1966 and\n     under Harlingen, so route 1 cannot see it.\n\nFor every quote this records the scanned page it sits on (djvu.xml pages,\n4-word shingle match, same method as periodical_pages.py) and a BookReader\nlink to that page image. The transcriptions fix obvious OCR errors only;\nthe OCR text the page match used is kept beside each one.",
+ "targets": {
+  "dallas_1965": {
+   "event": "Dallas, Texas, 1965-08-04",
+   "catalogues": [
+    "ValleeMagonia Magonia_672: 01:30, man in a car sees a red and blue light he takes for a police car, then a huge orange object flying at ground level passes him. Source: (ATIC)",
+    "BerlinerBBUnknowns BerlinerBBU_524: 9:30 PM, witness J.A. Carter, 19, one light flew fast, straight and level for 12 seconds",
+    "rr0 rr0_2127: J.A. Carter, 19, 21h30, 12 s, 'case Blue Book no 9675 unsolved'",
+    "Hatch Hatch_UDB_7291: 21:30, 'Project Bluebook Case #9675. Red and blue night lights. Huge orange object flies over car / ground level. (ATIC.)', citing Magonia index 672",
+    "Johnson: 9:30 p.m., J.A. Carter, 19, red and blue light for 12 s, 'thought at first it might have come from a police car, but then a huge, orange object flying at ground level passed him', citing Berliner and Vallee"
+   ],
+   "item": "1965-08-7468345-Dallas-Texas",
+   "reading": "Two separate Dallas reports of 4 Aug 1965 sit in one Blue Book file. The 01:30 report (orange, flame-like, mistaken at first for police lights) is evaluated 'probable meteor'. The 21:25 report (dim red light, 10-15 s, an observer who was out looking for UFOs and had reported twice before) is 'considered unidentified'. Vallee's Magonia #672 takes the meteor report. Berliner takes the unidentified one. Hatch and Johnson fuse them: the unidentified report's time and witness with the meteor report's orange object and police-light detail, under the unidentified case number. The 5-catalogue 'corroboration' is two Air Force cards, one of them a probable meteor, and the strongest-sounding version is the fused one.",
+   "verdict": "ROOTED_IN_BLUE_BOOK",
+   "searches": [
+    {
+     "kind": "metadata",
+     "query": "collection:(project-blue-book) AND identifier:1965-08* AND title:(Texas)",
+     "results": [
+      "1965-08-6978031-SanAntonio-Texas-9687-",
+      "1965-08-7441234-Hereford-Texas",
+      "1965-08-7441470-Ft-Worth-Texas",
+      "1965-08-7461254-Austin-Texas",
+      "1965-08-7462198-Gregory-Texas",
+      "1965-08-7464008-Laredo-Texas",
+      "1965-08-7468345-Dallas-Texas",
+      "1965-08-7468618-LaredoAFB-Texas",
+      "1965-08-7470716-SanAntonio-Texas",
+      "1965-08-7472195-Andrews-Texas",
+      "1965-08-7472234-McKinney-Texas",
+      "1965-08-7475136-Amarillo-Texas",
+      "1965-08-7475278-Happy-Texas",
+      "1965-08-7475374-BigSprings-Texas",
+      "1965-08-9370728-SSWofHouston-Texas-Rosenburg-Freeport-Neeville-Angleton-",
+      "1965-08-9370985-CorpusChristi-Texas"
+     ]
+    }
+   ],
+   "item_url": "https://archive.org/details/1965-08-7468345-Dallas-Texas",
+   "scan_pages": 29,
+   "quotes": [
+    {
+     "label": "record card 1 (04/0730Z)",
+     "transcription": "4 Aug 65, 04/0730Z, Dallas, Texas. Source: civilian. One object. Conclusion: Astronomical (METEOR), 'Probable meteor sighting'. Summary: 'One big orange object that looked like flames. Thought was being stopped by police at first when light reflected from car. Terrific speed, 3-4 times faster than an a/c.'",
+     "ocr_matched": "One big orarga object that looked like flames. Thought was beli^ stopped tsT police at ilrst viien light reflacted from car» Terzlflc speed* 3*4 tines faster than an a/c.",
+     "scan_page": 1,
+     "match_score": 28,
+     "viewer": "https://archive.org/details/1965-08-7468345-Dallas-Texas/page/n0/mode/1up"
+    },
+    {
+     "label": "record card 2 (12 seconds)",
+     "transcription": "4 August 65, Dallas, Texas. Civilian. One object, 12 seconds, ground-visual. 'Dim red object in straight flight due South to overhead and crossed half of visible sky in 12 seconds. Faded.' Comments: 'Form 164 sent. Sounds like meteor but tail or trail not reported, and description of object not too complete. Evaluated as a meteor on tentative basis. [Form] 164 indicates that edges were sharply outlined and no glow or trail observed. Also object was not very bright.'",
+     "ocr_matched": "Dim red object in strai^t flight die South to overhead and ciosseu neXl 01 visLbiy sky in 12 oecor-ds* Faded* COMMENTS J Form I64 sent. Sounds like meteor bi2t tail cr trail , not reported, and description of object not too compl*^te. 5>/aluated as a seteor on tanative basis*",
+     "scan_page": 9,
+     "match_score": 40,
+     "viewer": "https://archive.org/details/1965-08-7468345-Dallas-Texas/page/n8/mode/1up"
+    },
+    {
+     "label": "analysis sheet, 4 August 1965",
+     "transcription": "'Observer was out looking for unidentified flying objects when at approximately 2125 hours a dim red object appeared and was moving due south, straight overhead. The light crossed half of the sky in ten to fifteen seconds ... The presented data is characteristic of a meteor, however, no trail or tail was reported. As for being a satellite, balloon or aircraft, the duration and degree of arc through which the object passed discounts such an explanation. Observer has reported two other sightings to the Air Force. As such, with the information available, the case is considered unidentified by the Air Force.'",
+     "ocr_matched": "Observer ’vas out looking for unidentified flyint objects when at approxi- riately 2125 hours a dim red object appeared and was movinf; due south, straight ovei-head. The light crossed half of t.ha sky in ten to fit'teen seconds.",
+     "scan_page": 22,
+     "match_score": 33,
+     "viewer": "https://archive.org/details/1965-08-7468345-Dallas-Texas/page/n21/mode/1up"
+    },
+    {
+     "label": "Blue Book letter, 2 September 1965",
+     "transcription": "FTD (TDEW), Wright-Patterson AFB, 2 September 1965, to an observer at a Dallas address: 'Reference your unidentified observation of 4 August 1965. The information in your letter was not sufficient for evaluation.' Signed Hector Quintanilla Jr, Major USAF, Chief, Project Blue Book.",
+     "ocr_matched": "Rafereace your unidentified obseTr/atioa of *4- Au,5!iii#t L9<35- The information in your letter vas not sufficient for e'/aluation.",
+     "scan_page": 21,
+     "match_score": 15,
+     "viewer": "https://archive.org/details/1965-08-7468345-Dallas-Texas/page/n20/mode/1up"
+    }
+   ]
+  },
+  "galesburg_1967": {
+   "event": "Galesburg, Illinois, 1967-03-09",
+   "catalogues": [
+    "BerlinerBBUnknowns BerlinerBBU_570: 7:10 PM, two housewives, pancake with rounded top, pulsating red, red lights on the rim, approached and 'seemed to explode with a brilliant white light' for 10 s, then went north",
+    "Hatch Hatch_UDB_8081: 19:10, 2 women, domed pancake, blinding flash, citing Berliner",
+    "NICAP_DB NICAP_DB_3391: pancake with a rounded top, red lights on rim (alternate date 11 Mar)",
+    "Van Overmeire chronology: same text, 'Project Blue Book - cfr Don Berliner'"
+   ],
+   "item": "1967-03-9735209-Galesburg-Moline-Illinois",
+   "reading": "The file is a full field investigation (Chanute AFB, deputy sheriffs, a Moline policeman's 8mm film, Rock Island Arsenal, weather-balloon launches) with contemporaneous Galesburg and Quad-Cities press clippings inside it. Its own explanation of the wave is home-made hot-air balloons and battery-lit red kites; two such balloons and two such kites were recovered locally. The catalogues carry one sighting of the wave (the two housewives, via Berliner's Unknowns list) and drop the file's explanation of the rest. Whether that one sighting was a balloon the file does not say in the OCR; its card leaves some sightings unidentified.",
+   "verdict": "ROOTED_IN_BLUE_BOOK",
+   "searches": [],
+   "item_url": "https://archive.org/details/1967-03-9735209-Galesburg-Moline-Illinois",
+   "scan_pages": 94,
+   "quotes": [
+    {
+     "label": "record card",
+     "transcription": "Project 10073 record: Galesburg, Moline, Illinois (multiple). Source: civilian. Objects: multiple. Conclusion block lists 1. UNIDENTIFIED, 2. INSUFFICIENT DATA FOR EVALUATION, 3. IDENTIFIED (one file covering several sightings; which boxes are ticked cannot be read from the OCR, check the page image).",
+     "ocr_matched": "C-a?.syburg, l olinc, Illinois: (liultip\".©) 3. sourrcE Civilian 10. CONCLUSION 1. 4, NU/'.P.ER OF 03JECTS Multirlc liMIDIilMTi:’ I2D C } 2, insUFFICIKNT DATA FOK S7ALUATI0TI",
+     "scan_page": 1,
+     "match_score": 25,
+     "viewer": "https://archive.org/details/1967-03-9735209-Galesburg-Moline-Illinois/page/n0/mode/1up"
+    },
+    {
+     "label": "evaluation of the Moline police film",
+     "transcription": "'Surface winds were northerly at 12 knots gusting to 24 knots. Description, duration and flight characteristics are similar to that of a balloon. The 8mm film failed to reveal any information that would refute this evaluation.'",
+     "ocr_matched": "do script ion, duration and fli^^ht characteristics are smilar to that a balloon. The £nu: filia failed to revoul any inforrsation that would pute this evaluation.",
+     "scan_page": 12,
+     "match_score": 24,
+     "viewer": "https://archive.org/details/1967-03-9735209-Galesburg-Moline-Illinois/page/n11/mode/1up"
+    },
+    {
+     "label": "investigators' report: hot-air balloons found",
+     "transcription": "Plastic clothing bags found in the Monmouth area had been made into hot-air balloons (soda-straw frame, candles or a small aluminium tub as the burner); the report notes the construction had been published, and that red plastic kites with batteries and a bulb were also flown in the area.",
+     "ocr_matched": ":)lastic clothin-'T ba.'^c vrcro found :ln tl'e Ibn/fiouuh area. lliesQ b-j-en r:iacle into Hot Air Balloonn* Tiic cone traction ir, siaplo* is b^xllt froii straTJC to }]cld tiie cotten of tiie bap open",
+     "scan_page": 85,
+     "match_score": 38,
+     "viewer": "https://archive.org/details/1967-03-9735209-Galesburg-Moline-Illinois/page/n84/mode/1up"
+    },
+    {
+     "label": "investigators' conclusion",
+     "transcription": "'In conclusion, it is the opinion of the undersigned investigators that the U.S. news reporting media unfittingly causes a type of mass hysteria associated with unknown object sighting. Most all observers appear to be extremely reliable but have a \"strong desire to see something\" ... These conditions along with \"prank launchings\" seem to have resulted in wide spread \"UFO sightings\".'",
+     "ocr_matched": "In conclusion, it is the opinion of tiic undei’signed investigators that tuie Uo S, neirs reporting media unfittingly causes a it/ie of i.iass hysteria associated uiui unlaioim object sij^iting*",
+     "scan_page": 85,
+     "match_score": 30,
+     "viewer": "https://archive.org/details/1967-03-9735209-Galesburg-Moline-Illinois/page/n84/mode/1up"
+    },
+    {
+     "label": "press clipping in the file: 'Find Balloon'",
+     "transcription": "'Find Balloon. A solution to the western Illinois flying saucer sightings mystery may have been found near the Monmouth waste disposal plant today. [The] superintendent of the city's disposal plant found a hot air balloon made of a clear plastic bag, soda straws and a candle.'",
+     "ocr_matched": "A solution to the western Illi- nois flying saucer sightings mystery may have been found near the Monmouth waste dis- posal plant today.",
+     "scan_page": 72,
+     "match_score": 18,
+     "viewer": "https://archive.org/details/1967-03-9735209-Galesburg-Moline-Illinois/page/n71/mode/1up"
+    },
+    {
+     "label": "press clipping in the file: 'Find UFOs Plastic Kites'",
+     "transcription": "'GALESBURG - Two unidentified flying objects landed Monday night on the southwest edge of Galesburg and were identified as red plastic kites with battery-powered light bulbs ... The resulting reddish glow fit the description of numerous UFO sightings last week in the Galesburg area, police said.'",
+     "ocr_matched": "deprived flying objects landed Monday night on the southwest edge of Galesburg and were identified as red plastic kites with battery - powered light bulbs.",
+     "scan_page": 93,
+     "match_score": 21,
+     "viewer": "https://archive.org/details/1967-03-9735209-Galesburg-Moline-Illinois/page/n92/mode/1up"
+    },
+    {
+     "label": "press clipping masthead",
+     "transcription": "Galesburg Register-Mail, Galesburg, Ill., Friday, March 10, 1967 (the day after the event): contemporaneous local press, held inside the Air Force file.",
+     "ocr_matched": "Galesburg Register-Moil, Galesbuitj, ML Friday, AvAarch 10, 1967",
+     "scan_page": 87,
+     "match_score": 6,
+     "viewer": "https://archive.org/details/1967-03-9735209-Galesburg-Moline-Illinois/page/n86/mode/1up"
+    }
+   ]
+  },
+  "texas_town_1966": {
+   "event": "'a small town in Texas', 1966-09-05",
+   "catalogues": [
+    "Van Overmeire chronology: 'USA, a small town in Texas'; the father, sitting on his bed, sees a small person enter the sons' dark room, 'thought it was his daughter', then a luminous bar that seemed to crumble",
+    "ValleeMagonia Magonia_794: 'Texas', a civilian sees a strange light and a small figure that seemed to enter a bedroom; the figure was not seen again. Source: (Atic, Magonia)",
+    "NICAP_DB NICAP_DB_3139: 'unknown location, TX', BB: BBU",
+    "Hatch Hatch_UDB_7796: 'NEAR KELLY AIR FORCE BASE, TX', geocoded 29.35 N 98.57 W (Kelly AFB, San Antonio), citing Vallee, Dimensions p.67",
+    "Johnson Johnson_5654: 'Harlingen, Texas, near Kelly Air Force Base', citing HUMCAT case 1966-40 'citing USAF Project Blue Book Files' and Vallee, Dimensions p.67",
+    "NICAP_DB also lists the same family's 6 Aug 1966 (NICAP_DB_3111) and 3 Sep 1966 (NICAP_DB_3137) reports at Harlingen as separate events"
+   ],
+   "item": "1966-08-8726960-Harlinger-Texas",
+   "reading": "The 'small town in Texas' is Harlingen. The primary is an Air Force message sent three days after the event, from the base the family phoned. Two of the six catalogue rows already pointed at it (Johnson names Harlingen and cites HUMCAT citing the Blue Book files). 'A small town in Texas' is Vallee's anonymised 'Texas' carried forward, and Hatch's 'near Kelly AFB' turns the reporting base into the location, about 380 km off, and so tags a house in Harlingen as near a military base. One message also becomes three catalogued events (6 Aug, 3 Sep, 5 Sep). The sole witness to the 5 Sep figure first took it for his daughter, a detail Magonia drops; the case closed as insufficient information because the family never sent the follow-up.",
+   "verdict": "ROOTED_IN_BLUE_BOOK",
+   "searches": [
+    {
+     "kind": "metadata",
+     "query": "collection:(project-blue-book) AND identifier:1966-09* AND title:(Texas)",
+     "results": [
+      "1966-09-8294406-CorpusChristi-Texas",
+      "1966-09-8295143-Franklin-Texas",
+      "1966-09-8295854-SanAngelo-Texas",
+      "1966-09-8296962-Cisco-Texas",
+      "1966-09-8297365-Dallas-Texas",
+      "1966-09-8297401-Abilene-Texas"
+     ]
+    },
+    {
+     "kind": "full_text",
+     "query": "\"bedroom\"",
+     "n_hits": 89,
+     "hits_in_window": [
+      "1966-08-8726477-Wilmette-Illinois",
+      "1966-08-8726960-Harlinger-Texas",
+      "1966-09-8293795-California-Area"
+     ]
+    }
+   ],
+   "item_url": "https://archive.org/details/1966-08-8726960-Harlinger-Texas",
+   "scan_pages": 5,
+   "quotes": [
+    {
+     "label": "record card",
+     "transcription": "Project 10073 record, Harlingen, Texas (filed under August 1966, the first sighting). Conclusion: 'Insufficient information for evaluation. Additional information requested and to date has never been received.' Summary covers 6 Aug (object with a small person in a lit doorway), 3 Sep (TV blanks, house lit red and yellow) and 5 Sep (small person in form-fitting white enters the dark bedroom).",
+     "ocr_matched": "Insuffici<5nt inron..ation for evaluation Adaitional infonr.ation requested hss never been received^",
+     "scan_page": 1,
+     "match_score": 11,
+     "viewer": "https://archive.org/details/1966-08-8726960-Harlinger-Texas/page/n0/mode/1up"
+    },
+    {
+     "label": "Kelly AFB message, page 1",
+     "transcription": "R 081800Z SEP 66, from 2851 AB Gp, Kelly AFB, Tex., AF IN 13059 (9 Sept 66): 'UFO report is submitted in accordance with AFR 200-2.' First sighting 6 Aug 1966 by three children aged 6 to 9; second 3 Sep 1966.",
+     "ocr_matched": "FM 28?1 AS GP KELLY AFB TEX UFO REPORT !S SUBMITTED IN ACCCRDANCE WITH APR 200-2.",
+     "scan_page": 2,
+     "match_score": 12,
+     "viewer": "https://archive.org/details/1966-08-8726960-Harlinger-Texas/page/n1/mode/1up"
+    },
+    {
+     "label": "Kelly AFB message: who reported, and where",
+     "transcription": "'The above sitings were reported to Kelly AFB on 6 Sep 1966 by Mr [name withheld] ... Harlingen, Texas ... House is located in southwest part of Harlingen, fairly isolated, nearest neighbor about 400 ft away.' Kelly AFB is the reporting base in San Antonio, about 380 km from Harlingen, not the location.",
+     "ocr_matched": "THE ABC/E SITINGS WERE REPORTED TO KELLY AFB ON 6 SEP 1966 BY MT TEXAS. HOME PHONE IVE, HARLINGEN,",
+     "scan_page": 3,
+     "match_score": 17,
+     "viewer": "https://archive.org/details/1966-08-8726960-Harlinger-Texas/page/n2/mode/1up"
+    },
+    {
+     "label": "Kelly AFB message, item E: the 5 September event",
+     "transcription": "'On 5 Sep 1966, Mr [ ] was propped up in bed. Through his door and across a hall he could see dark doorway leading to son's bedroom. He saw a small person, about 3 1/2 to 4 ft high, dressed in form fitting white, enter into the dark bedroom. Mr [ ] assumed it was his small daughter going in to talk to her mother who was in the room with his sons. Approximately 7 or 10 minutes later a bar of light appeared and seemed to crumble. He rushed to the room and turned on the light and saw his wife and boys. They had also seen the bar of light. He stated he did not see the person in white leave and his wife stated the daughter had not been in the room at any time.'",
+     "ocr_matched": "HIGH, DRESSED IN FORM FITTING WHITE, ENTER INTO THE DARK BEDROOM, MR. SSUViO IT WAS HIS SMALL DAUGHTER GOING IN TO TiLK TO HER MOTHER WHO WAS IN THE ROOM WITH HIS SONS.",
+     "scan_page": 4,
+     "match_score": 30,
+     "viewer": "https://archive.org/details/1966-08-8726960-Harlinger-Texas/page/n3/mode/1up"
+    },
+    {
+     "label": "Kelly AFB message: radar and physical evidence",
+     "transcription": "'ADC radar logs do not record any UFO type phenomena.' 'There was no physical evidence of the object on the ground below the hover site ... There was no physical evidence to substantiate that the small person observed ... was in the house.' A local officer was asked to interview the family; the card says the information requested never came.",
+     "ocr_matched": "ADC RADAR LOGS DO NOT RECCRO ANY UFO TYPE PHENOMENA",
+     "scan_page": 5,
+     "match_score": 6,
+     "viewer": "https://archive.org/details/1966-08-8726960-Harlinger-Texas/page/n4/mode/1up"
+    }
+   ]
+  },
+  "wpafb_1951": {
+   "event": "Wright-Patterson AFB / Dayton, Ohio, 1951-06-01",
+   "catalogues": [
+    "Johnson Johnson_3193: WPAFB official sees a disc turn sharply SE of Dayton, 10 pm; citing Hall, The UFO Evidence p.23 and Dolan p.400",
+    "NICAP_DB NICAP_DB_819: 'Wright-Patterson AFB official watched disc make sharp turn. [III]'",
+    "Dolan Dolan_72: base official sees disc-shaped object moving sharply",
+    "Hatch Hatch_UDB_1915: 22:00 near Dayton, USAF officer in car, citing Hall (index 23)",
+    "EberhartUFOI Eberhart_1655: ATIC official driving west near Dayton, bluish-white 'stubby cigar', right-angle turn; citing UFOEv p.23"
+   ],
+   "item": null,
+   "reading": "All five catalogue rows go back to one book, Hall's The UFO Evidence (NICAP 1964) p.23. Sparks's Blue Book Unknowns compilation lists the case with no Blue Book number. The archive.org Blue Book mirror holds only three June 1951 case files (Surrey, Mikkeli, Thule), the 1951 index OCR has no Dayton or Wright-Patterson row, and full-text search of the collection for the catalogue wording finds nothing. Still one book deep.",
+   "verdict": "NOT_FOUND_ONE_BOOK_DEEP",
+   "searches": [
+    {
+     "kind": "metadata",
+     "query": "collection:(project-blue-book) AND identifier:1951-06*",
+     "results": [
+      "1951-06-7007817-Surrey-England",
+      "1951-06-7007852-Mikkeli-Finland",
+      "1951-06-7007864-Thule-Greenland"
+     ]
+    },
+    {
+     "kind": "metadata",
+     "query": "collection:(project-blue-book) AND (title:(Wright) OR title:(Patterson) OR title:(Dayton)) AND identifier:195*",
+     "results": [
+      "1950-03-9614003-W-PAFB-Dayton",
+      "1952-04-6313960-Dayton-Ohio",
+      "1952-07-6988801-DAYTON-OHIO",
+      "1952-08-8758727-DAYTON-OHIO",
+      "1952-10-9169502-DAYTON-OHIO",
+      "1953-02-9554830-Dayton-Ohio",
+      "1953-05-6384856-Dayton-Ohio",
+      "1953-07-6978822-Dayton-Ohio",
+      "1953-07-7275862-Wright-PattersonAFBOhio-2613-",
+      "1953-08-6979180-Dayton-Ohio",
+      "1953-10-6981549-Dayton-Ohio",
+      "1953-11-6982473-Dayton-Ohio",
+      "1953-12-6778854-Dayton-Ohio",
+      "1954-05-6781565-Dayton-Ohio",
+      "1954-06-8714204-Dayton-Ohio",
+      "1954-07-8714421-Dayton-Ohio",
+      "1954-07-8715108-WRIGHT-PATTERSON-OHIO",
+      "1955-04-6971730-Dayton-Ohio",
+      "1956-05-6786009-Dayton-Ohio",
+      "1956-06-6786337-Dayton-Ohio",
+      "1956-07-6787505-Dayton-Ohio",
+      "1956-08-7069891-Dayton-Ohio",
+      "1956-09-7070315-Dayton-Ohio",
+      "1956-10-7072606-Dayton-Ohio",
+      "1956-11-7074328-Dayton-Ohio",
+      "1957-01-6786355-Dayton-Ohio",
+      "1957-03-6787589-Dayton-Ohio",
+      "1957-03-6787788-Dayton-OhioClintonCountyAFB-Ohio",
+      "1957-06-6959140-Dayton-Ohio",
+      "1957-07-6962962-Dayton-Ohio",
+      "1957-08-6967115-Dayton-Ohio",
+      "1957-10-6970296-Dayton-Ohio",
+      "1957-11-6782618-Oakwood-Dayton-Ohio",
+      "1957-11-6783185-Wright-PattersonAFB-Ohio",
+      "1957-12-6967220-Dayton-Ohio",
+      "1958-01-6972696-Dayton-Ohio",
+      "1958-03-6964857-Dayton-Ohio",
+      "1958-04-6967986-Dayton-Ohio",
+      "1958-06-8846598-Dayton-Ohio",
+      "1958-07-8851041-Dayton-Ohio",
+      "1958-08-8858997-Dayton-Ohio",
+      "1958-09-7198242-Dayton-Ohio",
+      "1958-10-7200538-Dayton-Ohio",
+      "1958-10-7201073-Wright-PattersonAFB-Ohio",
+      "1958-11-7201936-Dayton-Ohio",
+      "1958-12-7203367-Dayton-Ohio",
+      "1959-02-9079097-Dayton-Ohio",
+      "1959-03-9079601-Dayton-Ohio",
+      "1959-05-8405946-Dayton-Ohio",
+      "1959-06-8406868-Dayton-Ohio",
+      "1959-07-8406991-Dayton-Ohio",
+      "1959-08-8408197-Dayton-Ohio",
+      "1959-10-6962767-Dayton-Ohio",
+      "1959-11-6965740-Dayton-Ohio"
+     ]
+    },
+    {
+     "kind": "full_text",
+     "query": "\"stubby cigar\"",
+     "n_hits": 1,
+     "hits_in_window": []
+    },
+    {
+     "kind": "full_text",
+     "query": "\"slower than a meteor\"",
+     "n_hits": 7,
+     "hits_in_window": []
+    }
+   ]
+  }
+ }
+}
