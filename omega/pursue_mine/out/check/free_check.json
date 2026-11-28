@@ -1,0 +1,130 @@
+[
+ {
+  "kind": "free",
+  "video": "Release_06__DOD_111985855.mp4",
+  "acc_max_recorded": 188.85681647968855,
+  "acc_max_reproduced": 188.9,
+  "t_peak_s": 15.5,
+  "xy_peak": [
+   325.2,
+   664.6
+  ],
+  "offset_from_reticle_px": 96.8,
+  "frac_within_3px_of_symbology": 0.0,
+  "blob_area_med_px": 101.0,
+  "dur_s": 31.0,
+  "match_score": 0.0
+ },
+ {
+  "kind": "free",
+  "video": "Release_06__DOD_111985790.mp4",
+  "acc_max_recorded": 70.04925148936464,
+  "acc_max_reproduced": 70.0,
+  "t_peak_s": 45.1,
+  "xy_peak": [
+   336.4,
+   244.4
+  ],
+  "offset_from_reticle_px": 66.4,
+  "frac_within_3px_of_symbology": 0.0,
+  "blob_area_med_px": 37.0,
+  "dur_s": 60.3,
+  "match_score": 0.0
+ },
+ {
+  "kind": "free",
+  "video": "Release_08__DOD_112158011.mp4",
+  "acc_max_recorded": 12.96778796841194,
+  "acc_max_reproduced": 13.0,
+  "t_peak_s": 37.0,
+  "xy_peak": [
+   323.4,
+   82.4
+  ],
+  "offset_from_reticle_px": 96.6,
+  "frac_within_3px_of_symbology": 0.0,
+  "blob_area_med_px": 51.0,
+  "dur_s": 35.6,
+  "match_score": 0.0
+ },
+ {
+  "kind": "free",
+  "video": "Release_01__DOD_111689083.mp4",
+  "acc_max_recorded": 83.67031944421421,
+  "acc_max_reproduced": 83.7,
+  "t_peak_s": 47.2,
+  "xy_peak": [
+   374.4,
+   225.6
+  ],
+  "offset_from_reticle_px": 71.0,
+  "frac_within_3px_of_symbology": 0.0,
+  "blob_area_med_px": 12.0,
+  "dur_s": 76.4,
+  "match_score": 0.0
+ },
+ {
+  "kind": "free",
+  "video": "Release_02__video_2605_DOD_111719807_DOD_111719807.mp4",
+  "acc_max_recorded": 23.131766442413976,
+  "acc_max_reproduced": 23.1,
+  "t_peak_s": 39.4,
+  "xy_peak": [
+   343.0,
+   85.3
+  ],
+  "offset_from_reticle_px": 97.5,
+  "frac_within_3px_of_symbology": 0.0,
+  "blob_area_med_px": 28.0,
+  "dur_s": 79.0,
+  "match_score": 0.0
+ },
+ {
+  "kind": "free",
+  "video": "Release_02__video_2605_DOD_111720899_DOD_111720899.mp4",
+  "acc_max_recorded": 369.3564124683811,
+  "acc_max_reproduced": 369.4,
+  "t_peak_s": 221.98,
+  "xy_peak": [
+   419.3,
+   209.2
+  ],
+  "offset_from_reticle_px": 103.5,
+  "frac_within_3px_of_symbology": 0.0,
+  "blob_area_med_px": 40.0,
+  "dur_s": 37.0,
+  "match_score": 1.07
+ },
+ {
+  "kind": "free",
+  "video": "Release_02__video_2605_DOD_111720775_DOD_111720775.mp4",
+  "acc_max_recorded": 155.8191256355801,
+  "acc_max_reproduced": 115.8,
+  "t_peak_s": 147.45,
+  "xy_peak": [
+   338.3,
+   163.1
+  ],
+  "offset_from_reticle_px": 24.9,
+  "frac_within_3px_of_symbology": 0.0,
+  "blob_area_med_px": 36.0,
+  "dur_s": 39.9,
+  "match_score": 1.52
+ },
+ {
+  "kind": "free",
+  "video": "Release_02__video_2605_DOD_111719736_DOD_111719736.mp4",
+  "acc_max_recorded": 10.334825415730469,
+  "acc_max_reproduced": 10.3,
+  "t_peak_s": 153.36,
+  "xy_peak": [
+   361.3,
+   91.2
+  ],
+  "offset_from_reticle_px": 98.0,
+  "frac_within_3px_of_symbology": 0.0,
+  "blob_area_med_px": 55.0,
+  "dur_s": 41.8,
+  "match_score": 1.92
+ }
+]

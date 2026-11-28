@@ -1,0 +1,443 @@
+[
+ {
+  "video": "Release_01__DOD_111689115.mp4",
+  "t": 15.6,
+  "lead_cls": "boat",
+  "lead_conf": 0.874,
+  "cls": "boat",
+  "conf": 0.915,
+  "at_reticle": true
+ },
+ {
+  "video": "Release_01__DOD_111689051.mp4",
+  "t": 8.0,
+  "lead_cls": "airplane",
+  "lead_conf": 0.838,
+  "cls": "airplane",
+  "conf": 0.752,
+  "at_reticle": true
+ },
+ {
+  "video": "Release_01__DOD_111689051.mp4",
+  "t": 8.0,
+  "lead_cls": "airplane",
+  "lead_conf": 0.838,
+  "cls": "airplane",
+  "conf": 0.74,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111720696_DOD_111720696.mp4",
+  "t": 36.5,
+  "lead_cls": "boat",
+  "lead_conf": 0.822,
+  "cls": "boat",
+  "conf": 0.684,
+  "at_reticle": true
+ },
+ {
+  "video": "Release_01__DOD_111689133.mp4",
+  "t": 2.0,
+  "lead_cls": "airplane",
+  "lead_conf": 0.814,
+  "cls": "airplane",
+  "conf": 0.874,
+  "at_reticle": true
+ },
+ {
+  "video": "Release_03__DOD_111764189-1920x1080-9000k.mp4",
+  "t": 24.0,
+  "lead_cls": "sports ball",
+  "lead_conf": 0.803,
+  "cls": "sports ball",
+  "conf": 0.732,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_04__DOD_111830065.mp4",
+  "t": 10.0,
+  "lead_cls": "airplane",
+  "lead_conf": 0.747,
+  "cls": "airplane",
+  "conf": 0.396,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111719813_DOD_111719813.mp4",
+  "t": 53.0,
+  "lead_cls": "kite",
+  "lead_conf": 0.746,
+  "cls": "kite",
+  "conf": 0.468,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111719813_DOD_111719813.mp4",
+  "t": 53.0,
+  "lead_cls": "kite",
+  "lead_conf": 0.746,
+  "cls": "kite",
+  "conf": 0.4,
+  "at_reticle": true
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111719813_DOD_111719813.mp4",
+  "t": 53.0,
+  "lead_cls": "kite",
+  "lead_conf": 0.746,
+  "cls": "kite",
+  "conf": 0.352,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_01__DOD_111689057.mp4",
+  "t": 2.0,
+  "lead_cls": "boat",
+  "lead_conf": 0.732,
+  "cls": "boat",
+  "conf": 0.618,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_01__DOD_111689044.mp4",
+  "t": 0.0,
+  "lead_cls": "boat",
+  "lead_conf": 0.731,
+  "cls": "boat",
+  "conf": 0.727,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111720856_DOD_111720856.mp4",
+  "t": 254.2,
+  "lead_cls": "airplane",
+  "lead_conf": 0.725,
+  "cls": "airplane",
+  "conf": 0.772,
+  "at_reticle": true
+ },
+ {
+  "video": "Release_01__DOD_111688954.mp4",
+  "t": 4.0,
+  "lead_cls": "kite",
+  "lead_conf": 0.721,
+  "cls": "kite",
+  "conf": 0.541,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_05__DOD_111887426.mp4",
+  "t": 2.0,
+  "lead_cls": "boat",
+  "lead_conf": 0.704,
+  "cls": "boat",
+  "conf": 0.564,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111720827_DOD_111720827.mp4",
+  "t": 28.0,
+  "lead_cls": "airplane",
+  "lead_conf": 0.673,
+  "cls": "airplane",
+  "conf": 0.381,
+  "at_reticle": true
+ },
+ {
+  "video": "Release_05__DOD_111887413.mp4",
+  "t": 8.0,
+  "lead_cls": "kite",
+  "lead_conf": 0.659,
+  "cls": "kite",
+  "conf": 0.447,
+  "at_reticle": true
+ },
+ {
+  "video": "Release_04__DOD_111830147.mp4",
+  "t": 6.0,
+  "lead_cls": "kite",
+  "lead_conf": 0.654,
+  "cls": "kite",
+  "conf": 0.694,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_01__DOD_111689167.mp4",
+  "t": 24.0,
+  "lead_cls": "kite",
+  "lead_conf": 0.64,
+  "cls": "kite",
+  "conf": 0.394,
+  "at_reticle": true
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111719835_DOD_111719835.mp4",
+  "t": 139.1,
+  "lead_cls": "kite",
+  "lead_conf": 0.632,
+  "cls": "kite",
+  "conf": 0.579,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111721737_DOD_111721737.mp4",
+  "t": 234.4,
+  "lead_cls": "airplane",
+  "lead_conf": 0.615,
+  "cls": "kite",
+  "conf": 0.395,
+  "at_reticle": true
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111719741_DOD_111719741.mp4",
+  "t": 115.4,
+  "lead_cls": "airplane",
+  "lead_conf": 0.615,
+  "cls": "person",
+  "conf": 0.357,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_04__DOD_111830133.mp4",
+  "t": 99.4,
+  "lead_cls": "airplane",
+  "lead_conf": 0.611,
+  "cls": "airplane",
+  "conf": 0.679,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111719752_DOD_111719752.mp4",
+  "t": 50.0,
+  "lead_cls": "kite",
+  "lead_conf": 0.611,
+  "cls": "kite",
+  "conf": 0.402,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111719752_DOD_111719752.mp4",
+  "t": 50.0,
+  "lead_cls": "kite",
+  "lead_conf": 0.611,
+  "cls": "kite",
+  "conf": 0.365,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_01__DOD_111689022.mp4",
+  "t": 10.0,
+  "lead_cls": "kite",
+  "lead_conf": 0.592,
+  "cls": "kite",
+  "conf": 0.592,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_04__DOD_111830007.mp4",
+  "t": 6.0,
+  "lead_cls": "kite",
+  "lead_conf": 0.588,
+  "cls": "kite",
+  "conf": 0.59,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_04__DOD_111830007.mp4",
+  "t": 6.0,
+  "lead_cls": "kite",
+  "lead_conf": 0.588,
+  "cls": "kite",
+  "conf": 0.405,
+  "at_reticle": true
+ },
+ {
+  "video": "Release_04__DOD_111830007.mp4",
+  "t": 6.0,
+  "lead_cls": "kite",
+  "lead_conf": 0.588,
+  "cls": "kite",
+  "conf": 0.36,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_04__DOD_111830015.mp4",
+  "t": 62.0,
+  "lead_cls": "kite",
+  "lead_conf": 0.584,
+  "cls": "kite",
+  "conf": 0.571,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_04__DOD_111830015.mp4",
+  "t": 62.0,
+  "lead_cls": "kite",
+  "lead_conf": 0.584,
+  "cls": "kite",
+  "conf": 0.529,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_04__DOD_111830015.mp4",
+  "t": 62.0,
+  "lead_cls": "kite",
+  "lead_conf": 0.584,
+  "cls": "kite",
+  "conf": 0.442,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_04__DOD_111830015.mp4",
+  "t": 62.0,
+  "lead_cls": "kite",
+  "lead_conf": 0.584,
+  "cls": "kite",
+  "conf": 0.433,
+  "at_reticle": true
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111720830_DOD_111720830.mp4",
+  "t": 283.9,
+  "lead_cls": "kite",
+  "lead_conf": 0.568,
+  "cls": "kite",
+  "conf": 0.44,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111720830_DOD_111720830.mp4",
+  "t": 283.9,
+  "lead_cls": "kite",
+  "lead_conf": 0.568,
+  "cls": "kite",
+  "conf": 0.424,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111720830_DOD_111720830.mp4",
+  "t": 283.9,
+  "lead_cls": "kite",
+  "lead_conf": 0.568,
+  "cls": "kite",
+  "conf": 0.393,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111720830_DOD_111720830.mp4",
+  "t": 283.9,
+  "lead_cls": "kite",
+  "lead_conf": 0.568,
+  "cls": "kite",
+  "conf": 0.386,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111720857_DOD_111720857.mp4",
+  "t": 30.9,
+  "lead_cls": "bird",
+  "lead_conf": 0.565,
+  "cls": "person",
+  "conf": 0.481,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111720857_DOD_111720857.mp4",
+  "t": 30.9,
+  "lead_cls": "bird",
+  "lead_conf": 0.565,
+  "cls": "person",
+  "conf": 0.465,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111720857_DOD_111720857.mp4",
+  "t": 30.9,
+  "lead_cls": "bird",
+  "lead_conf": 0.565,
+  "cls": "person",
+  "conf": 0.436,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111720775_DOD_111720775.mp4",
+  "t": 158.6,
+  "lead_cls": "kite",
+  "lead_conf": 0.565,
+  "cls": "kite",
+  "conf": 0.499,
+  "at_reticle": true
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111720775_DOD_111720775.mp4",
+  "t": 158.6,
+  "lead_cls": "kite",
+  "lead_conf": 0.565,
+  "cls": "kite",
+  "conf": 0.494,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111720775_DOD_111720775.mp4",
+  "t": 158.6,
+  "lead_cls": "kite",
+  "lead_conf": 0.565,
+  "cls": "kite",
+  "conf": 0.461,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111720775_DOD_111720775.mp4",
+  "t": 158.6,
+  "lead_cls": "kite",
+  "lead_conf": 0.565,
+  "cls": "kite",
+  "conf": 0.432,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_01__DOD_111689090.mp4",
+  "t": 46.7,
+  "lead_cls": "kite",
+  "lead_conf": 0.565,
+  "cls": "kite",
+  "conf": 0.432,
+  "at_reticle": true
+ },
+ {
+  "video": "Release_02__video_2605_DOD_111719739_DOD_111719739.mp4",
+  "t": 145.9,
+  "lead_cls": "kite",
+  "lead_conf": 0.552,
+  "cls": "kite",
+  "conf": 0.533,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_06__DOD_111985822.mp4",
+  "t": 6.0,
+  "lead_cls": "kite",
+  "lead_conf": 0.55,
+  "cls": "kite",
+  "conf": 0.451,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_06__DOD_111985822.mp4",
+  "t": 6.0,
+  "lead_cls": "kite",
+  "lead_conf": 0.55,
+  "cls": "kite",
+  "conf": 0.449,
+  "at_reticle": false
+ },
+ {
+  "video": "Release_06__DOD_111985822.mp4",
+  "t": 6.0,
+  "lead_cls": "kite",
+  "lead_conf": 0.55,
+  "cls": "kite",
+  "conf": 0.353,
+  "at_reticle": false
+ }
+]
