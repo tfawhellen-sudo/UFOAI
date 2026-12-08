@@ -21,10 +21,32 @@ dependencies = [
     "rich>=13.0",
     "httpx>=0.25",
     "beautifulsoup4>=4.12",
+    "numpy>=1.26",
 ]
+
+[project.optional-dependencies]
+# vajra needs nothing but numpy. These only widen what it can do:
+# qiskit exports Grover circuits to real hardware, pyserial drives the AD9833.
+vajra-extras = ["qiskit>=1.0", "pyserial>=3.5"]
+dev = ["pytest>=8.0"]
 
 [project.scripts]
 ufoai = "ui.cli:main"
 
 [tool.setuptools]
-packages = ["scraper", "pipeline", "rag", "ui"]
+packages = [
+    "scraper",
+    "pipeline",
+    "rag",
+    "ui",
+    "vajra",
+    "vajra.lattice",
+    "vajra.algebra",
+    "vajra.dsp",
+    "vajra.quantum",
+    "vajra.physics",
+    "vajra.imaging",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
