@@ -89,19 +89,26 @@ def demo_coding() -> None:
     _h("4. GOLAY-CODED MFSK -- the one scheme with a real engineering win")
     m = mod.GolayMFSK(sample_rate=48_000.0, symbol_duration=0.02)
     print(f"  24 orthogonal tone slots     : {m.tone_frequencies()[:6].astype(int)} ... Hz")
-    print(f"  {'SNR dB':>8} {'coded BER':>12} {'uncoded BER':>12}   verdict")
-    for snr in (-12.0, -6.0, -3.0, 0.0):
-        c = m.measure_ber(n_symbols=60, snr_db=snr, seed=1, coded=True)
-        u = m.measure_ber(n_symbols=60, snr_db=snr, seed=1, coded=False)
+    n_sym = 500
+    n_bits = n_sym * 12
+    print(f"  {n_sym} symbols/point = {n_bits} payload bits. Error COUNTS are shown")
+    print("  because the ratio is a quotient of two small counts at high SNR --")
+    print("  quoting it without the counts would be false precision.")
+    print(f"  {'SNR dB':>8} {'coded':>16} {'uncoded':>16}   verdict")
+    for snr in (-12.0, -9.0, -6.0, -3.0):
+        c = m.measure_ber(n_symbols=n_sym, snr_db=snr, seed=0, coded=True)
+        u = m.measure_ber(n_symbols=n_sym, snr_db=snr, seed=0, coded=False)
+        ec, eu = c * n_bits, u * n_bits
         if c == 0.0 and u == 0.0:
             verdict = "both clean: nothing to fix"
         elif c == 0.0:
             verdict = "code fixes every error"
         elif c < u:
-            verdict = f"{u / c:.1f}x fewer errors"
+            rel = np.sqrt(1 / max(ec, 1) + 1 / max(eu, 1))
+            verdict = f"{u / c:.1f}x +/- {u / c * rel:.1f} fewer errors"
         else:
             verdict = "below threshold: code HURTS"
-        print(f"  {snr:>8.0f} {c:>12.5f} {u:>12.5f}   {verdict}")
+        print(f"  {snr:>8.0f} {c:>9.5f}({ec:>4.0f}) {u:>9.5f}({eu:>4.0f})   {verdict}")
     print(f"  E8 constellation min distance: {mod.E8Constellation().minimum_distance():.6f} (= sqrt 2)")
     print(f"  Leech bits per symbol        : {mod.LeechConstellation().bits_per_symbol():.3f}")
 

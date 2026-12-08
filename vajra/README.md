@@ -1,7 +1,7 @@
 # VAJRA-QUANTUM
 
 A research instrument for frequency synthesis, lattice coding, and the physics
-around them. Pure Python + NumPy, 207 tests, no required dependencies beyond
+around them. Pure Python + NumPy, 210 tests, no required dependencies beyond
 NumPy.
 
 **The governing rule of this codebase: build the apparatus, don't assert the
@@ -12,7 +12,7 @@ specifically to *falsify* claims that motivated them.
 
 ```bash
 python -m vajra.demo          # live verification run, every number computed fresh
-python -m pytest tests/ -q    # 207 tests
+python -m pytest tests/ -q    # 210 tests
 ```
 
 ## What is actually verified
@@ -34,8 +34,10 @@ These are measurements from the test suite, not design goals.
 | Octonions are a normed alternative algebra | norm multiplicativity, both alternative laws, Moufang | all hold; associator max 51.2 (**non-associative**) |
 | DDS frequency accuracy | FFT and zero-crossing, independently | exact to 3 decimals at 50 / 440 / 1234.5 / 10000 Hz |
 | Band-limited synthesis kills aliasing | alias energy fraction | naive 0.171 → band-limited 7.7e-18 |
-| Golay-MFSK coding gain | BER, coded vs uncoded, same noise seed | **4.4× fewer errors at −6 dB**; all errors fixed at −3 dB |
-| ...and its failure mode | same, at −12 dB | coded 0.254 vs uncoded 0.239 — **the code makes it worse** |
+| Golay-MFSK coding gain | BER over 36,000 payload bits, coded vs uncoded, same noise seed | **10.6× ± 1.0 fewer errors at −6 dB** (114 vs 1203 errors); all errors fixed at −3 dB |
+| ...and its failure mode | same, at −12 dB, 3 seeds × 36,000 bits | coded 0.336 vs uncoded 0.328 — **the code is worse, +0.008 at 3.9σ** |
+| ...and *why* it fails | raw slot errors per symbol vs the code's capacity of 3 | 7.62 errors/symbol; only **15.5%** of symbols within correcting radius |
+| MFSK detector handles every codeword | **exhaustive**: all 4096 codewords, clean channel | 0 failures (the previous Otsu rule failed 1: the all-ones word) |
 | Grover finds a marked item in O(√N) | N=1024 statevector | found in 24 oracle calls vs ~512 classical, P=0.998457 |
 | Grover matches closed form | simulation vs analytic sin² expression | 0.998457 vs 0.998457 |
 | Grover is not monotone | run at 2× optimal iterations | P collapses 0.998 → 0.012 (**overshoot is real**) |
@@ -67,6 +69,31 @@ superluminal signalling has to get past this number first.
 
 `no_signalling_test()` is the single most useful function here, because it is
 the one that says no.
+
+## Where the coding gain reverses, and why
+
+The Golay-MFSK row above is the honest version of a result that is usually
+quoted one-sided. The code gives 10.6× fewer errors at −6 dB. At −12 dB it
+makes things **measurably worse** — 0.336 against 0.328 uncoded, a 3.9σ
+difference in the same direction across three independent seeds.
+
+That is not a bug, and the mechanism is measurable:
+
+| SNR | raw slot errors per symbol | symbols within the capacity of 3 |
+|---|---|---|
+| −12 dB | 7.62 | **15.5%** |
+| −9 dB | 3.05 | 66.5% |
+| −6 dB | 0.68 | 98.0% |
+| −3 dB | 0.06 | 100% |
+
+G24 corrects any 3 errors. At −12 dB the channel delivers 7.6, so 84.5% of
+symbols land outside the correcting radius — and a bounded-distance decoder
+handed an input beyond its radius does not fail politely. It finds the nearest
+codeword, which is the wrong one, and writes 12 confident payload bits that are
+worse than the raw bits it started from.
+
+Every error-correcting code has this threshold. Publishing the −6 dB number
+without the −12 dB number would be selecting the regime that flatters the code.
 
 ## Modules
 

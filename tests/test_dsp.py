@@ -179,6 +179,75 @@ class TestNumberTheory:
 
 
 class TestGolayMFSK:
+    def test_every_codeword_survives_a_clean_channel(self):
+        """Exhaustive over all 4096 Golay codewords, no noise.
+
+        This is the test that caught the all-ones bug. The old Otsu threshold
+        inferred its cut from the spread of the slot energies, which does not
+        exist when every slot carries the same energy -- and G24 contains
+        exactly one weight-24 codeword, so 1 message in 4096 came back fully
+        scrambled. Sampling 100 random symbols finds that with probability
+        about 2%, which is why it survived for so long.
+
+        4096 is enumerable, so enumerate it.
+        """
+        m = mod.GolayMFSK(sample_rate=48_000.0, symbol_duration=0.02)
+        n = int(m.sample_rate * m.symbol_duration)
+        t = np.arange(n) / m.sample_rate
+        tf = m.tone_frequencies()
+        for msg in range(4096):
+            payload = np.array([(msg >> i) & 1 for i in range(12)], dtype=np.uint8)
+            bits = golay.encode(payload)
+            y = np.zeros_like(t)
+            for i in range(golay.N):
+                if bits[i]:
+                    y += np.sin(2 * np.pi * tf[i] * t)
+            got = m.hard_decide(y)
+            assert np.array_equal(got, bits), (
+                f"message {msg} (codeword weight {int(bits.sum())}) "
+                f"decided as {''.join(map(str, got))}"
+            )
+
+    def test_degenerate_codewords_specifically(self):
+        """The two unimodal cases, called out by name.
+
+        all-ones and all-zeros are both valid Golay codewords and both give
+        24 identical slot energies. Any threshold rule inferred from the
+        spread alone fails here, so these two get their own test rather than
+        relying on the exhaustive sweep to cover them.
+        """
+        m = mod.GolayMFSK(sample_rate=48_000.0, symbol_duration=0.02)
+        n = int(m.sample_rate * m.symbol_duration)
+        t = np.arange(n) / m.sample_rate
+        tf = m.tone_frequencies()
+
+        all_ones = np.ones(golay.N, dtype=np.uint8)
+        assert golay.is_codeword(all_ones), "G24 must contain the all-ones vector"
+        y = sum(np.sin(2 * np.pi * tf[i] * t) for i in range(golay.N))
+        np.testing.assert_array_equal(m.hard_decide(y), all_ones)
+
+        silence = np.zeros(n)
+        np.testing.assert_array_equal(
+            m.hard_decide(silence), np.zeros(golay.N, dtype=np.uint8)
+        )
+
+    def test_guard_bins_carry_no_signal(self):
+        """The noise reference is only valid if the guard bins are truly empty.
+
+        Slots are exact integer multiples of 1/symbol_duration, so over one
+        symbol a tone in slot k contributes exactly zero to every other
+        integer bin. If that ever stops holding, the absolute threshold loses
+        its reference and hard_decide degrades silently -- so it is asserted.
+        """
+        m = mod.GolayMFSK(sample_rate=48_000.0, symbol_duration=0.02)
+        n = int(m.sample_rate * m.symbol_duration)
+        t = np.arange(n) / m.sample_rate
+        tf = m.tone_frequencies()
+        guard = m.guard_frequencies()
+        assert guard.size > 0
+        y = sum(np.sin(2 * np.pi * tf[i] * t) for i in range(0, golay.N, 3))
+        assert m.noise_reference(y) < 1e-12, "guard bins picked up signal energy"
+
     def test_tone_slots_orthogonal_to_symbol_rate(self):
         m = mod.GolayMFSK(sample_rate=48_000.0, symbol_duration=0.02)
         tf = m.tone_frequencies()
