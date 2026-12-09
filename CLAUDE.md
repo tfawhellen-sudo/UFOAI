@@ -4,7 +4,7 @@ Two systems in one repo:
 
 - **`scraper/ pipeline/ rag/ ui/`** — UFO/UAP document collection and local RAG.
 - **`vajra/`** — frequency synthesis, lattice coding, and the physics around them.
-  207 tests. See `vajra/README.md`.
+  210 tests. See `vajra/README.md`.
 
 ## The governing rule
 
